@@ -1,7 +1,7 @@
 {
   "paid_gate": true,
   "_meta": {
-    "exported_at": "2026-12-11T07:23:45.528Z",
+    "exported_at": "2026-12-14T04:57:34.634Z",
     "source": "admin.html",
     "version": 1,
     "keys": [
@@ -20,32 +20,32 @@
   "sv_admin_alerts": {},
   "sv_rm_data": {
     "OES": {
-      "psr": 1.08,
-      "isr": 2.35,
-      "lmr": 1,
-      "dsr": -1.07,
-      "ivl": 0.63,
+      "psr": 0.96,
+      "isr": 2.2,
+      "lmr": 1.01,
+      "dsr": -0.71,
+      "ivl": 0.51,
       "tail": false,
       "phase_admin": "WARNING",
-      "sizing_admin": 0.8,
-      "sizingCall_admin": 0.8,
-      "sizingPut_admin": 0.8,
-      "dist_admin": 0.85,
-      "distCall_admin": 0.85,
-      "distPut_admin": 0.85,
-      "decelCall_admin": 0,
-      "decelPut_admin": 20,
+      "sizing_admin": 0.9,
+      "sizingCall_admin": 0.9,
+      "sizingPut_admin": 0.9,
+      "dist_admin": 0.9,
+      "distCall_admin": 0.9,
+      "distPut_admin": 0.9,
+      "decelCall_admin": 10,
+      "decelPut_admin": 10,
       "capCall_admin": 0.01,
       "capPut_admin": 0.01,
       "tailCall_admin": false,
       "tailPut_admin": false
     },
     "OEUU": {
-      "psr": 1.22,
-      "isr": 1.4,
+      "psr": 1.07,
+      "isr": 1,
       "lmr": 0.84,
-      "dsr": -1.32,
-      "ivl": 0.24,
+      "dsr": -1.22,
+      "ivl": 0.2,
       "tail": false,
       "phase_admin": "WARNING",
       "sizing_admin": 0.7,
@@ -55,39 +55,18 @@
       "distCall_admin": 0.8,
       "distPut_admin": 0.8,
       "decelCall_admin": 0,
-      "decelPut_admin": 30,
+      "decelPut_admin": 20,
       "capCall_admin": 0.01,
       "capPut_admin": 0.01,
       "tailCall_admin": false,
       "tailPut_admin": false
     },
     "OADU": {
-      "psr": 0.9,
-      "isr": 1.27,
+      "psr": 1.02,
+      "isr": 0.91,
       "lmr": 1,
-      "dsr": -1.43,
-      "ivl": 0.38,
-      "tail": false,
-      "phase_admin": "WARNING",
-      "sizing_admin": 0.7,
-      "sizingCall_admin": 0.7,
-      "sizingPut_admin": 0.7,
-      "dist_admin": 0.8,
-      "distCall_admin": 0.8,
-      "distPut_admin": 0.8,
-      "decelCall_admin": 0,
-      "decelPut_admin": 30,
-      "capCall_admin": 0.01,
-      "capPut_admin": 0.01,
-      "tailCall_admin": false,
-      "tailPut_admin": false
-    },
-    "OJPU": {
-      "psr": 0.68,
-      "isr": 0.96,
-      "lmr": 1.05,
-      "dsr": -1.07,
-      "ivl": 0.2,
+      "dsr": -1.15,
+      "ivl": 0.29,
       "tail": false,
       "phase_admin": "WARNING",
       "sizing_admin": 0.8,
@@ -103,12 +82,33 @@
       "tailCall_admin": false,
       "tailPut_admin": false
     },
+    "OJPU": {
+      "psr": 0.66,
+      "isr": 1.17,
+      "lmr": 1.05,
+      "dsr": -0.61,
+      "ivl": 0.11,
+      "tail": false,
+      "phase_admin": "NORMAL",
+      "sizing_admin": 1,
+      "sizingCall_admin": 1,
+      "sizingPut_admin": 1,
+      "dist_admin": 1,
+      "distCall_admin": 1,
+      "distPut_admin": 1,
+      "decelCall_admin": 0,
+      "decelPut_admin": 0,
+      "capCall_admin": 0.015,
+      "capPut_admin": 0.015,
+      "tailCall_admin": false,
+      "tailPut_admin": false
+    },
     "OZN": {
-      "psr": 0.59,
-      "isr": 1.11,
+      "psr": 0.67,
+      "isr": 1.16,
       "lmr": 1.03,
-      "dsr": 0.76,
-      "ivl": 0.5,
+      "dsr": 0.68,
+      "ivl": 0.42,
       "tail": false,
       "phase_admin": "NORMAL",
       "sizing_admin": 1,
@@ -125,11 +125,11 @@
       "tailPut_admin": false
     },
     "OGC": {
-      "psr": 0.54,
-      "isr": 0.78,
-      "lmr": 1.03,
-      "dsr": -0.86,
-      "ivl": 0.44,
+      "psr": 0.32,
+      "isr": 0.44,
+      "lmr": 1.04,
+      "dsr": -0.47,
+      "ivl": 0.38,
       "tail": false,
       "phase_admin": "NORMAL",
       "sizing_admin": 1,
@@ -146,10 +146,10 @@
       "tailPut_admin": false
     },
     "OCL": {
-      "psr": 0.36,
-      "isr": 0.32,
-      "lmr": 1.01,
-      "dsr": -0.32,
+      "psr": 0.59,
+      "isr": 0.52,
+      "lmr": 1.02,
+      "dsr": -0.98,
       "ivl": 0.04,
       "tail": false,
       "phase_admin": "NORMAL",
@@ -167,20 +167,20 @@
       "tailPut_admin": false
     },
     "ONG": {
-      "psr": 1.3,
-      "isr": 1.91,
+      "psr": 1.17,
+      "isr": 1.77,
       "lmr": 0.85,
-      "dsr": 2.18,
-      "ivl": 0.78,
+      "dsr": 1.03,
+      "ivl": 0.67,
       "tail": false,
       "phase_admin": "WARNING",
-      "sizing_admin": 0.7,
-      "sizingCall_admin": 0.7,
-      "sizingPut_admin": 0.7,
-      "dist_admin": 0.8,
-      "distCall_admin": 0.8,
-      "distPut_admin": 0.8,
-      "decelCall_admin": 50,
+      "sizing_admin": 0.8,
+      "sizingCall_admin": 0.8,
+      "sizingPut_admin": 0.8,
+      "dist_admin": 0.85,
+      "distCall_admin": 0.85,
+      "distPut_admin": 0.85,
+      "decelCall_admin": 30,
       "decelPut_admin": 0,
       "capCall_admin": 0.01,
       "capPut_admin": 0.01,
@@ -188,11 +188,11 @@
       "tailPut_admin": false
     },
     "OZS": {
-      "psr": 0.55,
-      "isr": 0.85,
+      "psr": 0.59,
+      "isr": 0.67,
       "lmr": 1.08,
-      "dsr": 0.46,
-      "ivl": 0.27,
+      "dsr": -0.42,
+      "ivl": 0.26,
       "tail": false,
       "phase_admin": "NORMAL",
       "sizing_admin": 1,
@@ -209,32 +209,32 @@
       "tailPut_admin": false
     },
     "OZW": {
-      "psr": 0.7,
-      "isr": 0.36,
-      "lmr": 1.16,
-      "dsr": -1.2,
+      "psr": 0.62,
+      "isr": 0.21,
+      "lmr": 1.17,
+      "dsr": -1.3,
       "ivl": 0.22,
       "tail": false,
       "phase_admin": "WARNING",
-      "sizing_admin": 0.8,
-      "sizingCall_admin": 0.8,
-      "sizingPut_admin": 0.8,
-      "dist_admin": 0.85,
-      "distCall_admin": 0.85,
-      "distPut_admin": 0.85,
+      "sizing_admin": 0.7,
+      "sizingCall_admin": 0.7,
+      "sizingPut_admin": 0.7,
+      "dist_admin": 0.8,
+      "distCall_admin": 0.8,
+      "distPut_admin": 0.8,
       "decelCall_admin": 0,
-      "decelPut_admin": 20,
+      "decelPut_admin": 30,
       "capCall_admin": 0.01,
       "capPut_admin": 0.01,
       "tailCall_admin": false,
       "tailPut_admin": false
     },
     "OZC": {
-      "psr": 0.89,
-      "isr": 0.77,
+      "psr": 0.87,
+      "isr": 0.75,
       "lmr": 1.09,
-      "dsr": -1.05,
-      "ivl": 0.14,
+      "dsr": -0.94,
+      "ivl": 0.2,
       "tail": false,
       "phase_admin": "NORMAL",
       "sizing_admin": 1,
@@ -255,205 +255,213 @@
     {
       "rank": 1,
       "name": "천연가스",
-      "avgPct": 34.46,
-      "call": null,
-      "put": {
-        "month": "01월물",
-        "pct": 36.91,
-        "strike": "3.30",
-        "price": "0.0395(0.011)",
+      "avgPct": 31.78,
+      "call": {
+        "month": "02월물",
+        "pct": 34.25,
+        "strike": "5.50",
+        "price": "0.117(0.012)",
         "qty": "1.17(1)",
-        "margin": 1874,
-        "profit": 847749
+        "margin": 2377,
+        "profit": 2511054
+      },
+      "put": {
+        "month": "02월물",
+        "pct": 29.98,
+        "strike": "2.40",
+        "price": "0.0345(0.012)",
+        "qty": "1.25(1)",
+        "margin": 796,
+        "profit": 740439
       }
     },
     {
       "rank": 2,
       "name": "크루드 오일",
-      "avgPct": 8.73,
+      "avgPct": 10.33,
       "call": {
         "month": "03월물",
-        "pct": 10.19,
-        "strike": "104.50",
-        "price": "0.435(0.17)",
+        "pct": 10.71,
+        "strike": "102.00",
+        "price": "0.35(0.17)",
         "qty": "0.6(1)",
-        "margin": 1871,
-        "profit": 381060
+        "margin": 1495,
+        "profit": 306600
       },
-      "put": {
-        "month": "03월물",
-        "pct": 8.85,
-        "strike": "45.50",
-        "price": "0.075(0.04)",
-        "qty": "0.6(1)",
-        "margin": 359,
-        "profit": 65700
-      }
+      "put": null
     },
     {
       "rank": 3,
-      "name": "골드",
-      "avgPct": 6.4,
+      "name": "S&P500",
+      "avgPct": 5.95,
       "call": {
-        "month": "01월물",
-        "pct": 6.22,
-        "strike": "4095.00",
-        "price": "4.75(1.07)",
-        "qty": "0.22(1)",
-        "margin": 13385,
-        "profit": 152570
+        "month": "03월물",
+        "pct": 3.78,
+        "strike": "8350.00",
+        "price": "3.375(0.56)",
+        "qty": "0.19(1)",
+        "margin": 1385,
+        "profit": 51739
       },
       "put": {
-        "month": "01월물",
-        "pct": 9.04,
-        "strike": "3075.00",
-        "price": "3.05(0.69)",
-        "qty": "0.22(1)",
-        "margin": 5898,
-        "profit": 97966
+        "month": "03월물",
+        "pct": 14.25,
+        "strike": "4300.00",
+        "price": "9.7(1.62)",
+        "qty": "0.19(1)",
+        "margin": 1068,
+        "profit": 148701
       }
     },
     {
       "rank": 4,
-      "name": "유로FX",
-      "avgPct": 4.01,
+      "name": "골드",
+      "avgPct": 5.89,
       "call": {
         "month": "02월물",
-        "pct": 4.8,
-        "strike": "1.15",
-        "price": "0.0003(0.00033)",
-        "qty": "1.36(1)",
-        "margin": 385,
-        "profit": 106763
+        "pct": 6.11,
+        "strike": "4345.00",
+        "price": "8.9(1.75)",
+        "qty": "0.22(1)",
+        "margin": 10126,
+        "profit": 285868
+      },
+      "put": {
+        "month": "02월물",
+        "pct": 5.9,
+        "strike": "2850.00",
+        "price": "4.2(0.94)",
+        "qty": "0.22(1)",
+        "margin": 4934,
+        "profit": 134904
+      }
+    },
+    {
+      "rank": 5,
+      "name": "옥수수",
+      "avgPct": 4.84,
+      "call": {
+        "month": "02월물",
+        "pct": 5.59,
+        "strike": "520.00",
+        "price": "0.4375(0.51)",
+        "qty": "5.84(5)",
+        "margin": 260,
+        "profit": 186515
       },
       "put": null
     },
     {
-      "rank": 5,
-      "name": "S&P500",
-      "avgPct": 3.36,
-      "call": null,
-      "put": {
-        "month": "03월물",
-        "pct": 5.6,
-        "strike": "4250.00",
-        "price": "13.25(1.97)",
-        "qty": "0.18(1)",
-        "margin": 3603,
-        "profit": 203123
-      }
-    },
-    {
       "rank": 6,
-      "name": "10년국채",
-      "avgPct": 3.02,
+      "name": "유로FX",
+      "avgPct": 3.7,
       "call": {
         "month": "03월물",
-        "pct": 3.62,
-        "strike": "113.50",
-        "price": "4(4.98)",
-        "qty": "2.49(2)",
-        "margin": 705,
-        "profit": 227213
+        "pct": 4.87,
+        "strike": "1.16",
+        "price": "0.000375(0.00041)",
+        "qty": "1.36(1)",
+        "margin": 334,
+        "profit": 133453
       },
       "put": {
         "month": "03월물",
-        "pct": 3.19,
-        "strike": "101.50",
-        "price": "4(4.98)",
-        "qty": "2.49(2)",
-        "margin": 800,
-        "profit": 227213
+        "pct": 4.5,
+        "strike": "0.98",
+        "price": "0.0002(0.00025)",
+        "qty": "1.56(1)",
+        "margin": 181,
+        "profit": 71175
       }
     },
     {
       "rank": 7,
-      "name": "옥수수",
-      "avgPct": 2.91,
+      "name": "대두",
+      "avgPct": 3.09,
       "call": {
-        "month": "02월물",
-        "pct": 2.95,
-        "strike": "575.00",
-        "price": "0.135(0.16)",
-        "qty": "5.84(5)",
-        "margin": 91,
-        "profit": 57553
+        "month": "03월물",
+        "pct": 3.6,
+        "strike": "1570.00",
+        "price": "0.5(0.72)",
+        "qty": "2.87(2)",
+        "margin": 274,
+        "profit": 104755
       },
       "put": {
         "month": "02월물",
-        "pct": 4.4,
-        "strike": "395.00",
-        "price": "0.5(0.58)",
-        "qty": "5.84(5)",
-        "margin": 357,
-        "profit": 213160
+        "pct": 4.78,
+        "strike": "1140.00",
+        "price": "0.9375(1.35)",
+        "qty": "2.87(2)",
+        "margin": 706,
+        "profit": 196416
       }
     },
     {
       "rank": 8,
-      "name": "대두",
-      "avgPct": 2.81,
+      "name": "10년국채",
+      "avgPct": 2.82,
       "call": {
         "month": "02월물",
-        "pct": 3.56,
-        "strike": "1510.00",
-        "price": "0.375(0.54)",
-        "qty": "2.87(2)",
-        "margin": 316,
-        "profit": 78566
+        "pct": 2.95,
+        "strike": "112.00",
+        "price": "2(2.49)",
+        "qty": "2.49(2)",
+        "margin": 737,
+        "profit": 113606
       },
       "put": {
         "month": "02월물",
-        "pct": 4.99,
-        "strike": "1140.00",
-        "price": "1(1.44)",
-        "qty": "2.87(2)",
-        "margin": 673,
-        "profit": 209510
+        "pct": 2.77,
+        "strike": "102.50",
+        "price": "2(2.49)",
+        "qty": "2.49(2)",
+        "margin": 786,
+        "profit": 113606
       }
     },
     {
       "rank": 9,
-      "name": "호주달러",
-      "avgPct": 2,
-      "call": null,
-      "put": {
-        "month": "02월물",
-        "pct": 4.72,
-        "strike": "0.57",
-        "price": "0.0002(0.00031)",
-        "qty": "1.97(1)",
-        "margin": 193,
-        "profit": 71832
-      }
-    },
-    {
-      "rank": 10,
       "name": "밀",
-      "avgPct": 1.98,
+      "avgPct": 2.56,
       "call": {
-        "month": "03월물",
-        "pct": 4.66,
-        "strike": "725.00",
-        "price": "1.5(1.16)",
-        "qty": "2.26(2)",
-        "margin": 662,
-        "profit": 309885
+        "month": "02월물",
+        "pct": 5.5,
+        "strike": "680.00",
+        "price": "1.0625(1.68)",
+        "qty": "1.98(1)",
+        "margin": 701,
+        "profit": 219502
       },
       "put": null
     },
     {
+      "rank": 10,
+      "name": "호주달러",
+      "avgPct": 1.43,
+      "call": null,
+      "put": {
+        "month": "03월물",
+        "pct": 3.79,
+        "strike": "0.56",
+        "price": "0.00025(0.00022)",
+        "qty": "2.09(2)",
+        "margin": 215,
+        "profit": 89790
+      }
+    },
+    {
       "rank": 11,
       "name": "엔화",
-      "avgPct": 1.4,
+      "avgPct": 1.24,
       "call": {
         "month": "02월물",
-        "pct": 2.88,
+        "pct": 2.57,
         "strike": "6700.00",
-        "price": "5.5(6.72)",
-        "qty": "1.44(1)",
-        "margin": 1224,
-        "profit": 180675
+        "price": "4.75(8.53)",
+        "qty": "1.8(1)",
+        "margin": 1241,
+        "profit": 156038
       },
       "put": null
     }
@@ -473,8 +481,8 @@
               "lossProb": "3%",
               "recommended": false,
               "trend": "약보합",
-              "price": "1.38",
-              "margin": 7339
+              "price": "0.65",
+              "margin": 6035
             },
             {
               "type": "콜",
@@ -492,23 +500,23 @@
             },
             {
               "type": "풋",
-              "strike": "6200",
+              "strike": "6300",
               "lossProb": "1%",
               "recommended": false,
               "trend": "약보합",
-              "price": "5.85",
-              "margin": 5056
+              "price": "1.90",
+              "margin": 2975
             },
             {
               "type": "풋",
-              "strike": "6600",
+              "strike": "6700",
               "lossProb": "10%",
               "recommended": false,
               "trend": "약보합"
             },
             {
               "type": "풋",
-              "strike": "6700",
+              "strike": "6800",
               "lossProb": "20%",
               "recommended": false,
               "trend": "약보합"
@@ -522,46 +530,46 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "9000",
+              "strike": "9050",
               "lossProb": "3%",
               "recommended": false,
               "trend": "약보합",
-              "price": "4.00",
-              "margin": 3355
+              "price": "3.38",
+              "margin": 1385
             },
             {
               "type": "콜",
-              "strike": "8300",
+              "strike": "8350",
               "lossProb": "20%",
               "recommended": false,
               "trend": "약보합"
             },
             {
               "type": "콜",
-              "strike": "8100",
+              "strike": "8150",
               "lossProb": "30%",
               "recommended": false,
               "trend": "약보합"
             },
             {
               "type": "풋",
-              "strike": "4250",
+              "strike": "4300",
               "lossProb": "1%",
               "recommended": false,
               "trend": "약보합",
-              "price": "13.25",
-              "margin": 3603
+              "price": "9.70",
+              "margin": 1068
             },
             {
               "type": "풋",
-              "strike": "5450",
+              "strike": "5500",
               "lossProb": "10%",
               "recommended": false,
               "trend": "약보합"
             },
             {
               "type": "풋",
-              "strike": "5800",
+              "strike": "5850",
               "lossProb": "20%",
               "recommended": false,
               "trend": "약보합"
@@ -575,46 +583,46 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "9800",
+              "strike": "9850",
               "lossProb": "3%",
               "recommended": false,
               "trend": "약보합",
-              "price": "5.03",
-              "margin": 2515
+              "price": "4.60",
+              "margin": 2235
             },
             {
               "type": "콜",
-              "strike": "8850",
+              "strike": "8900",
               "lossProb": "20%",
               "recommended": false,
               "trend": "약보합"
             },
             {
               "type": "콜",
-              "strike": "8550",
+              "strike": "8600",
               "lossProb": "30%",
               "recommended": false,
               "trend": "약보합"
             },
             {
               "type": "풋",
-              "strike": "3450",
+              "strike": "3600",
               "lossProb": "1%",
               "recommended": false,
               "trend": "약보합",
-              "price": "14.30",
-              "margin": 2548
+              "price": "13.65",
+              "margin": 2665
             },
             {
               "type": "풋",
-              "strike": "4750",
+              "strike": "4800",
               "lossProb": "10%",
               "recommended": false,
               "trend": "약보합"
             },
             {
               "type": "풋",
-              "strike": "5450",
+              "strike": "5500",
               "lossProb": "20%",
               "recommended": false,
               "trend": "약보합"
@@ -638,46 +646,46 @@
               "strike": "1.155",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합",
+              "price": "0.00013",
+              "margin": 410
             },
             {
               "type": "콜",
               "strike": "1.13",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "하락",
-              "price": "0.00015",
-              "margin": 405
+              "trend": "약보합"
             },
             {
               "type": "콜",
               "strike": "1.125",
               "lossProb": "30%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합"
             },
             {
               "type": "풋",
-              "strike": "1.015",
+              "strike": "1.02",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "하락",
-              "price": "0.00004",
-              "margin": 405
+              "trend": "약보합",
+              "price": "0.00006",
+              "margin": 245
             },
             {
               "type": "풋",
               "strike": "1.045",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합"
             },
             {
               "type": "풋",
               "strike": "1.05",
               "lossProb": "30%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합"
             }
           ],
           "expiry": "2027-01-08",
@@ -688,49 +696,49 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "1.185",
+              "strike": "1.18",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합",
+              "price": "0.00028",
+              "margin": 385
             },
             {
               "type": "콜",
               "strike": "1.145",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "하락",
-              "price": "0.00030",
-              "margin": 385
+              "trend": "약보합"
             },
             {
               "type": "콜",
               "strike": "1.14",
               "lossProb": "30%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합"
             },
             {
               "type": "풋",
               "strike": "0.995",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "하락",
-              "price": "0.00018",
-              "margin": 184
+              "trend": "약보합",
+              "price": "0.00008",
+              "margin": 170
             },
             {
               "type": "풋",
-              "strike": "1.025",
+              "strike": "1.03",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합"
             },
             {
               "type": "풋",
-              "strike": "1.035",
+              "strike": "1.04",
               "lossProb": "30%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합"
             }
           ],
           "expiry": "2027-02-05",
@@ -741,49 +749,49 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "1.2",
+              "strike": "1.195",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합",
+              "price": "0.00038",
+              "margin": 334
             },
             {
               "type": "콜",
               "strike": "1.16",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "하락",
-              "price": "0.00038",
-              "margin": 353
+              "trend": "약보합"
             },
             {
               "type": "콜",
               "strike": "1.15",
               "lossProb": "30%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합"
             },
             {
               "type": "풋",
               "strike": "0.975",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "하락",
-              "price": "0.00023",
-              "margin": 190
+              "trend": "약보합",
+              "price": "0.00020",
+              "margin": 181
             },
             {
               "type": "풋",
-              "strike": "1.015",
+              "strike": "1.02",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합"
             },
             {
               "type": "풋",
               "strike": "1.025",
               "lossProb": "30%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합"
             }
           ],
           "expiry": "2027-03-05",
@@ -806,7 +814,7 @@
               "recommended": false,
               "trend": "약보합",
               "price": "0.00006",
-              "margin": 559
+              "margin": 589
             },
             {
               "type": "콜",
@@ -824,23 +832,23 @@
             },
             {
               "type": "풋",
-              "strike": "0.595",
+              "strike": "0.6",
               "lossProb": "3%",
               "recommended": false,
               "trend": "약보합",
-              "price": "0.00008",
-              "margin": 559
+              "price": "0.00006",
+              "margin": 403
             },
             {
               "type": "풋",
-              "strike": "0.62",
+              "strike": "0.625",
               "lossProb": "20%",
               "recommended": false,
               "trend": "약보합"
             },
             {
               "type": "풋",
-              "strike": "0.625",
+              "strike": "0.63",
               "lossProb": "30%",
               "recommended": false,
               "trend": "약보합"
@@ -858,8 +866,8 @@
               "lossProb": "3%",
               "recommended": false,
               "trend": "약보합",
-              "price": "0.00008",
-              "margin": 447
+              "price": "0.00006",
+              "margin": 462
             },
             {
               "type": "콜",
@@ -877,23 +885,23 @@
             },
             {
               "type": "풋",
-              "strike": "0.57",
+              "strike": "0.575",
               "lossProb": "3%",
               "recommended": false,
               "trend": "약보합",
-              "price": "0.00020",
-              "margin": 193
+              "price": "0.00008",
+              "margin": 179
             },
             {
               "type": "풋",
-              "strike": "0.61",
+              "strike": "0.615",
               "lossProb": "20%",
               "recommended": false,
               "trend": "약보합"
             },
             {
               "type": "풋",
-              "strike": "0.615",
+              "strike": "0.62",
               "lossProb": "30%",
               "recommended": false,
               "trend": "약보합"
@@ -911,8 +919,8 @@
               "lossProb": "3%",
               "recommended": false,
               "trend": "약보합",
-              "price": "0.00020",
-              "margin": 397
+              "price": "0.00018",
+              "margin": 406
             },
             {
               "type": "콜",
@@ -930,23 +938,23 @@
             },
             {
               "type": "풋",
-              "strike": "0.555",
+              "strike": "0.56",
               "lossProb": "3%",
               "recommended": false,
               "trend": "약보합",
               "price": "0.00025",
-              "margin": 212
+              "margin": 215
             },
             {
               "type": "풋",
-              "strike": "0.6",
+              "strike": "0.605",
               "lossProb": "20%",
               "recommended": false,
               "trend": "약보합"
             },
             {
               "type": "풋",
-              "strike": "0.61",
+              "strike": "0.615",
               "lossProb": "30%",
               "recommended": false,
               "trend": "약보합"
@@ -970,46 +978,46 @@
               "strike": "6800",
               "lossProb": "1%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합"
             },
             {
               "type": "콜",
               "strike": "6600",
               "lossProb": "10%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합",
+              "price": "1.8",
+              "margin": 1483
             },
             {
               "type": "콜",
               "strike": "6550",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "하락",
-              "price": "2.5",
-              "margin": 1462
+              "trend": "약보합"
             },
             {
               "type": "풋",
               "strike": "5900",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "하락",
+              "trend": "약보합",
               "price": "0.5",
-              "margin": 1538
+              "margin": 1492
             },
             {
               "type": "풋",
               "strike": "6000",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합"
             },
             {
               "type": "풋",
               "strike": "6050",
               "lossProb": "30%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합"
             }
           ],
           "expiry": "2027-01-08",
@@ -1023,46 +1031,46 @@
               "strike": "6950",
               "lossProb": "1%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합"
             },
             {
               "type": "콜",
               "strike": "6700",
               "lossProb": "10%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합",
+              "price": "4.8",
+              "margin": 1241
             },
             {
               "type": "콜",
               "strike": "6650",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "하락",
-              "price": "5.5",
-              "margin": 1224
+              "trend": "약보합"
             },
             {
               "type": "풋",
               "strike": "5750",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "하락",
+              "trend": "약보합",
               "price": "0.6",
-              "margin": 991
+              "margin": 923
             },
             {
               "type": "풋",
               "strike": "5950",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합"
             },
             {
               "type": "풋",
               "strike": "6000",
               "lossProb": "30%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합"
             }
           ],
           "expiry": "2027-02-05",
@@ -1076,46 +1084,46 @@
               "strike": "7150",
               "lossProb": "1%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합"
             },
             {
               "type": "콜",
               "strike": "6800",
               "lossProb": "10%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합",
+              "price": "5.8",
+              "margin": 1059
             },
             {
               "type": "콜",
               "strike": "6700",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "하락",
-              "price": "6.5",
-              "margin": 1049
+              "trend": "약보합"
             },
             {
               "type": "풋",
               "strike": "5650",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "하락",
+              "trend": "약보합",
               "price": "0.8",
-              "margin": 754
+              "margin": 620
             },
             {
               "type": "풋",
-              "strike": "5850",
+              "strike": "5900",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합"
             },
             {
               "type": "풋",
               "strike": "5950",
               "lossProb": "30%",
               "recommended": false,
-              "trend": "하락"
+              "trend": "약보합"
             }
           ],
           "expiry": "2027-03-05",
@@ -1133,12 +1141,12 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "110",
+              "strike": "109.5",
               "lossProb": "3%",
               "recommended": false,
               "trend": "강보합",
               "price": "0.0",
-              "margin": 826
+              "margin": 1069
             },
             {
               "type": "콜",
@@ -1163,12 +1171,12 @@
             },
             {
               "type": "풋",
-              "strike": "104",
+              "strike": "104.5",
               "lossProb": "10%",
               "recommended": false,
               "trend": "강보합",
               "price": "0.0",
-              "margin": 1172
+              "margin": 1242
             },
             {
               "type": "풋",
@@ -1191,11 +1199,11 @@
               "recommended": false,
               "trend": "강보합",
               "price": "2.0",
-              "margin": 672
+              "margin": 737
             },
             {
               "type": "콜",
-              "strike": "111",
+              "strike": "110.5",
               "lossProb": "10%",
               "recommended": false,
               "trend": "강보합"
@@ -1221,7 +1229,7 @@
               "recommended": false,
               "trend": "강보합",
               "price": "2.0",
-              "margin": 885
+              "margin": 786
             },
             {
               "type": "풋",
@@ -1243,19 +1251,19 @@
               "lossProb": "3%",
               "recommended": false,
               "trend": "강보합",
-              "price": "4.0",
-              "margin": 705
+              "price": "3.0",
+              "margin": 692
             },
             {
               "type": "콜",
-              "strike": "112",
+              "strike": "111.5",
               "lossProb": "10%",
               "recommended": false,
               "trend": "강보합"
             },
             {
               "type": "콜",
-              "strike": "111",
+              "strike": "110.5",
               "lossProb": "20%",
               "recommended": false,
               "trend": "강보합"
@@ -1273,8 +1281,8 @@
               "lossProb": "10%",
               "recommended": false,
               "trend": "강보합",
-              "price": "4.0",
-              "margin": 800
+              "price": "3.0",
+              "margin": 717
             },
             {
               "type": "풋",
@@ -1299,46 +1307,46 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "4310",
+              "strike": "4290",
               "lossProb": "1%",
               "recommended": false,
               "trend": "약보합"
             },
             {
               "type": "콜",
-              "strike": "4095",
+              "strike": "4080",
               "lossProb": "10%",
               "recommended": false,
               "trend": "약보합",
-              "price": "4.8",
-              "margin": 13385
+              "price": "4.4",
+              "margin": 13203
             },
             {
               "type": "콜",
-              "strike": "4020",
+              "strike": "4005",
               "lossProb": "20%",
               "recommended": false,
               "trend": "약보합"
             },
             {
               "type": "풋",
-              "strike": "3075",
+              "strike": "3145",
               "lossProb": "1%",
               "recommended": false,
               "trend": "약보합",
-              "price": "3.1",
-              "margin": 5898
+              "price": "2.0",
+              "margin": 6416
             },
             {
               "type": "풋",
-              "strike": "3355",
+              "strike": "3410",
               "lossProb": "10%",
               "recommended": false,
               "trend": "약보합"
             },
             {
               "type": "풋",
-              "strike": "3435",
+              "strike": "3490",
               "lossProb": "20%",
               "recommended": false,
               "trend": "약보합"
@@ -1352,46 +1360,46 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "4730",
+              "strike": "4710",
               "lossProb": "1%",
               "recommended": false,
               "trend": "약보합"
             },
             {
               "type": "콜",
-              "strike": "4355",
+              "strike": "4345",
               "lossProb": "10%",
               "recommended": false,
               "trend": "약보합",
-              "price": "9.6",
-              "margin": 10641
+              "price": "8.9",
+              "margin": 10126
             },
             {
               "type": "콜",
-              "strike": "4220",
+              "strike": "4210",
               "lossProb": "20%",
               "recommended": false,
               "trend": "약보합"
             },
             {
               "type": "풋",
-              "strike": "2800",
+              "strike": "2850",
               "lossProb": "1%",
               "recommended": false,
               "trend": "약보합",
-              "price": "5.5",
-              "margin": 4801
+              "price": "4.2",
+              "margin": 4934
             },
             {
               "type": "풋",
-              "strike": "3130",
+              "strike": "3180",
               "lossProb": "10%",
               "recommended": false,
               "trend": "약보합"
             },
             {
               "type": "풋",
-              "strike": "3255",
+              "strike": "3310",
               "lossProb": "20%",
               "recommended": false,
               "trend": "약보합"
@@ -1405,7 +1413,7 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "5045",
+              "strike": "5055",
               "lossProb": "1%",
               "recommended": false,
               "trend": "약보합"
@@ -1416,8 +1424,8 @@
               "lossProb": "10%",
               "recommended": false,
               "trend": "약보합",
-              "price": "13.8",
-              "margin": 10837
+              "price": "13.0",
+              "margin": 9921
             },
             {
               "type": "콜",
@@ -1428,23 +1436,23 @@
             },
             {
               "type": "풋",
-              "strike": "2615",
+              "strike": "2685",
               "lossProb": "1%",
               "recommended": false,
               "trend": "약보합",
-              "price": "5.4",
-              "margin": 4551
+              "price": "4.2",
+              "margin": 4120
             },
             {
               "type": "풋",
-              "strike": "2985",
+              "strike": "3045",
               "lossProb": "10%",
               "recommended": false,
               "trend": "약보합"
             },
             {
               "type": "풋",
-              "strike": "3165",
+              "strike": "3220",
               "lossProb": "20%",
               "recommended": false,
               "trend": "약보합"
@@ -1465,49 +1473,49 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "92",
+              "strike": "87.5",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "약보합"
+              "trend": "하락"
             },
             {
               "type": "콜",
-              "strike": "88",
+              "strike": "84.5",
               "lossProb": "10%",
               "recommended": false,
-              "trend": "약보합",
-              "price": "0.12",
-              "margin": 3876
+              "trend": "하락"
             },
             {
               "type": "콜",
-              "strike": "87",
+              "strike": "83.5",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "약보합"
+              "trend": "하락",
+              "price": "0.06",
+              "margin": 2019
             },
             {
               "type": "풋",
-              "strike": "71.5",
+              "strike": "69.5",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "약보합",
-              "price": "0.08",
-              "margin": 1757
+              "trend": "하락",
+              "price": "0.05",
+              "margin": 1641
             },
             {
               "type": "풋",
-              "strike": "74.5",
+              "strike": "72",
               "lossProb": "10%",
               "recommended": false,
-              "trend": "약보합"
+              "trend": "하락"
             },
             {
               "type": "풋",
-              "strike": "76",
+              "strike": "73.5",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "약보합"
+              "trend": "하락"
             }
           ],
           "expiry": "2026-12-16",
@@ -1518,49 +1526,49 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "106.5",
+              "strike": "103",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "약보합"
+              "trend": "하락"
             },
             {
               "type": "콜",
-              "strike": "98",
+              "strike": "95",
               "lossProb": "10%",
               "recommended": false,
-              "trend": "약보합",
-              "price": "0.25",
-              "margin": 2557
+              "trend": "하락"
             },
             {
               "type": "콜",
-              "strike": "94.5",
+              "strike": "91.5",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "약보합"
+              "trend": "하락",
+              "price": "0.20",
+              "margin": 1801
             },
             {
               "type": "풋",
-              "strike": "57.5",
+              "strike": "54",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "약보합",
-              "price": "0.08",
-              "margin": 925
+              "trend": "하락",
+              "price": "0.10",
+              "margin": 874
             },
             {
               "type": "풋",
-              "strike": "64",
+              "strike": "60.5",
               "lossProb": "10%",
               "recommended": false,
-              "trend": "약보합"
+              "trend": "하락"
             },
             {
               "type": "풋",
-              "strike": "67",
+              "strike": "63.5",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "약보합"
+              "trend": "하락"
             }
           ],
           "expiry": "2027-01-14",
@@ -1571,49 +1579,49 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "118.5",
+              "strike": "115.5",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "약보합"
+              "trend": "하락"
             },
             {
               "type": "콜",
-              "strike": "104.5",
+              "strike": "102",
               "lossProb": "10%",
               "recommended": false,
-              "trend": "약보합",
-              "price": "0.44",
-              "margin": 1871
+              "trend": "하락"
             },
             {
               "type": "콜",
-              "strike": "99",
+              "strike": "96.5",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "약보합"
+              "trend": "하락",
+              "price": "0.35",
+              "margin": 1495
             },
             {
               "type": "풋",
-              "strike": "45.5",
+              "strike": "42",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "약보합",
+              "trend": "하락",
               "price": "0.08",
-              "margin": 359
+              "margin": 372
             },
             {
               "type": "풋",
-              "strike": "56",
+              "strike": "52",
               "lossProb": "10%",
               "recommended": false,
-              "trend": "약보합"
+              "trend": "하락"
             },
             {
               "type": "풋",
-              "strike": "61.5",
+              "strike": "58",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "약보합"
+              "trend": "하락"
             }
           ],
           "expiry": "2027-02-17",
@@ -1631,49 +1639,49 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "5.65",
+              "strike": "5.35",
               "lossProb": "1%",
               "recommended": false,
-              "trend": "상승",
-              "price": "0.069",
-              "margin": 2015
-            },
-            {
-              "type": "콜",
-              "strike": "5",
-              "lossProb": "10%",
-              "recommended": false,
-              "trend": "상승"
+              "trend": "강보합",
+              "price": "0.045",
+              "margin": 2157
             },
             {
               "type": "콜",
               "strike": "4.8",
+              "lossProb": "10%",
+              "recommended": false,
+              "trend": "강보합"
+            },
+            {
+              "type": "콜",
+              "strike": "4.6",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "상승"
+              "trend": "강보합"
             },
             {
               "type": "풋",
-              "strike": "2.85",
+              "strike": "2.8",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "상승"
+              "trend": "강보합",
+              "price": "0.028",
+              "margin": 1218
+            },
+            {
+              "type": "풋",
+              "strike": "3.2",
+              "lossProb": "20%",
+              "recommended": false,
+              "trend": "강보합"
             },
             {
               "type": "풋",
               "strike": "3.3",
-              "lossProb": "20%",
-              "recommended": false,
-              "trend": "상승",
-              "price": "0.040",
-              "margin": 1874
-            },
-            {
-              "type": "풋",
-              "strike": "3.4",
               "lossProb": "30%",
               "recommended": false,
-              "trend": "상승"
+              "trend": "강보합"
             }
           ],
           "expiry": "2026-12-28",
@@ -1684,49 +1692,49 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "5.65",
+              "strike": "5.5",
               "lossProb": "1%",
               "recommended": false,
-              "trend": "상승",
-              "price": "0.143",
-              "margin": 2184
+              "trend": "강보합",
+              "price": "0.117",
+              "margin": 2377
             },
             {
               "type": "콜",
-              "strike": "4.8",
+              "strike": "4.7",
               "lossProb": "10%",
               "recommended": false,
-              "trend": "상승"
+              "trend": "강보합"
             },
             {
               "type": "콜",
-              "strike": "4.5",
+              "strike": "4.4",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "상승"
+              "trend": "강보합"
             },
             {
               "type": "풋",
               "strike": "1.85",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "상승"
+              "trend": "강보합",
+              "price": "0.035",
+              "margin": 796
             },
             {
               "type": "풋",
-              "strike": "2.45",
+              "strike": "2.4",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "상승",
-              "price": "0.043",
-              "margin": 977
+              "trend": "강보합"
             },
             {
               "type": "풋",
-              "strike": "2.6",
+              "strike": "2.55",
               "lossProb": "30%",
               "recommended": false,
-              "trend": "상승"
+              "trend": "강보합"
             }
           ],
           "expiry": "2027-01-26",
@@ -1737,49 +1745,49 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "4.65",
+              "strike": "4.6",
               "lossProb": "1%",
               "recommended": false,
-              "trend": "상승",
-              "price": "0.044",
-              "margin": 758
+              "trend": "강보합",
+              "price": "0.038",
+              "margin": 870
             },
             {
               "type": "콜",
-              "strike": "3.85",
+              "strike": "3.8",
               "lossProb": "10%",
               "recommended": false,
-              "trend": "상승"
+              "trend": "강보합"
             },
             {
               "type": "콜",
-              "strike": "3.55",
+              "strike": "3.5",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "상승"
+              "trend": "강보합"
             },
             {
               "type": "풋",
-              "strike": "1.1",
+              "strike": "1.15",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "상승"
+              "trend": "강보합",
+              "price": "0.010",
+              "margin": 259
             },
             {
               "type": "풋",
               "strike": "1.6",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "상승",
-              "price": "0.011",
-              "margin": 278
+              "trend": "강보합"
             },
             {
               "type": "풋",
               "strike": "1.75",
               "lossProb": "30%",
               "recommended": false,
-              "trend": "상승"
+              "trend": "강보합"
             }
           ],
           "expiry": "2027-02-23",
@@ -1797,23 +1805,23 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "1410",
+              "strike": "1390",
               "lossProb": "1%",
               "recommended": false,
               "trend": "강보합",
               "price": "0.063",
-              "margin": 550
+              "margin": 549
             },
             {
               "type": "콜",
-              "strike": "1360",
+              "strike": "1350",
               "lossProb": "10%",
               "recommended": false,
               "trend": "강보합"
             },
             {
               "type": "콜",
-              "strike": "1340",
+              "strike": "1330",
               "lossProb": "20%",
               "recommended": false,
               "trend": "강보합"
@@ -1824,8 +1832,8 @@
               "lossProb": "3%",
               "recommended": false,
               "trend": "강보합",
-              "price": "0.135",
-              "margin": 1055
+              "price": "0.250",
+              "margin": 1179
             },
             {
               "type": "풋",
@@ -1850,23 +1858,23 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "1510",
+              "strike": "1500",
               "lossProb": "1%",
               "recommended": false,
               "trend": "강보합",
-              "price": "0.375",
-              "margin": 316
+              "price": "0.313",
+              "margin": 301
             },
             {
               "type": "콜",
-              "strike": "1440",
+              "strike": "1430",
               "lossProb": "10%",
               "recommended": false,
               "trend": "강보합"
             },
             {
               "type": "콜",
-              "strike": "1400",
+              "strike": "1390",
               "lossProb": "20%",
               "recommended": false,
               "trend": "강보합"
@@ -1877,8 +1885,8 @@
               "lossProb": "3%",
               "recommended": false,
               "trend": "강보합",
-              "price": "1.000",
-              "margin": 673
+              "price": "0.938",
+              "margin": 706
             },
             {
               "type": "풋",
@@ -1903,23 +1911,23 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "1590",
+              "strike": "1570",
               "lossProb": "1%",
               "recommended": false,
               "trend": "강보합",
-              "price": "0.438",
-              "margin": 270
+              "price": "0.500",
+              "margin": 274
             },
             {
               "type": "콜",
-              "strike": "1490",
+              "strike": "1480",
               "lossProb": "10%",
               "recommended": false,
               "trend": "강보합"
             },
             {
               "type": "콜",
-              "strike": "1440",
+              "strike": "1430",
               "lossProb": "20%",
               "recommended": false,
               "trend": "강보합"
@@ -1930,12 +1938,12 @@
               "lossProb": "3%",
               "recommended": false,
               "trend": "강보합",
-              "price": "1.250",
-              "margin": 574
+              "price": "1.125",
+              "margin": 536
             },
             {
               "type": "풋",
-              "strike": "1110",
+              "strike": "1100",
               "lossProb": "20%",
               "recommended": false,
               "trend": "강보합"
@@ -1963,26 +1971,26 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "685",
+              "strike": "670",
               "lossProb": "1%",
               "recommended": false,
               "trend": "하락"
             },
             {
               "type": "콜",
-              "strike": "640",
+              "strike": "630",
               "lossProb": "10%",
               "recommended": false,
               "trend": "하락"
             },
             {
               "type": "콜",
-              "strike": "630",
+              "strike": "615",
               "lossProb": "20%",
               "recommended": false,
               "trend": "하락",
-              "price": "0.313",
-              "margin": 947
+              "price": "0.188",
+              "margin": 973
             },
             {
               "type": "풋",
@@ -1990,8 +1998,8 @@
               "lossProb": "3%",
               "recommended": false,
               "trend": "하락",
-              "price": "0.063",
-              "margin": 803
+              "price": "0.031",
+              "margin": 1001
             },
             {
               "type": "풋",
@@ -2002,7 +2010,7 @@
             },
             {
               "type": "풋",
-              "strike": "530",
+              "strike": "525",
               "lossProb": "30%",
               "recommended": false,
               "trend": "하락"
@@ -2016,26 +2024,26 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "805",
+              "strike": "790",
               "lossProb": "1%",
               "recommended": false,
               "trend": "하락"
             },
             {
               "type": "콜",
-              "strike": "695",
+              "strike": "680",
               "lossProb": "10%",
               "recommended": false,
               "trend": "하락"
             },
             {
               "type": "콜",
-              "strike": "670",
+              "strike": "655",
               "lossProb": "20%",
               "recommended": false,
               "trend": "하락",
-              "price": "0.813",
-              "margin": 662
+              "price": "1.063",
+              "margin": 701
             },
             {
               "type": "풋",
@@ -2044,18 +2052,18 @@
               "recommended": false,
               "trend": "하락",
               "price": "0.063",
-              "margin": 339
+              "margin": 403
             },
             {
               "type": "풋",
-              "strike": "495",
+              "strike": "490",
               "lossProb": "20%",
               "recommended": false,
               "trend": "하락"
             },
             {
               "type": "풋",
-              "strike": "505",
+              "strike": "500",
               "lossProb": "30%",
               "recommended": false,
               "trend": "하락"
@@ -2069,46 +2077,46 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "860",
+              "strike": "840",
               "lossProb": "1%",
               "recommended": false,
               "trend": "하락"
             },
             {
               "type": "콜",
-              "strike": "725",
+              "strike": "710",
               "lossProb": "10%",
               "recommended": false,
               "trend": "하락"
             },
             {
               "type": "콜",
-              "strike": "695",
+              "strike": "680",
               "lossProb": "20%",
               "recommended": false,
               "trend": "하락",
-              "price": "1.500",
-              "margin": 662
+              "price": "1.688",
+              "margin": 689
             },
             {
               "type": "풋",
-              "strike": "420",
+              "strike": "415",
               "lossProb": "3%",
               "recommended": false,
               "trend": "하락",
               "price": "0.063",
-              "margin": 232
+              "margin": 200
             },
             {
               "type": "풋",
-              "strike": "475",
+              "strike": "470",
               "lossProb": "20%",
               "recommended": false,
               "trend": "하락"
             },
             {
               "type": "풋",
-              "strike": "490",
+              "strike": "485",
               "lossProb": "30%",
               "recommended": false,
               "trend": "하락"
@@ -2129,49 +2137,49 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "525",
+              "strike": "515",
               "lossProb": "1%",
               "recommended": false,
-              "trend": "강보합",
-              "price": "0.031",
-              "margin": 75
+              "trend": "하락"
             },
             {
               "type": "콜",
-              "strike": "495",
+              "strike": "490",
               "lossProb": "10%",
               "recommended": false,
-              "trend": "강보합"
+              "trend": "하락"
             },
             {
               "type": "콜",
-              "strike": "485",
+              "strike": "480",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "강보합"
+              "trend": "하락",
+              "price": "0.031",
+              "margin": 347
             },
             {
               "type": "풋",
               "strike": "390",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "강보합",
-              "price": "0.135",
-              "margin": 579
+              "trend": "하락",
+              "price": "0.031",
+              "margin": 206
             },
             {
               "type": "풋",
               "strike": "415",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "강보합"
+              "trend": "하락"
             },
             {
               "type": "풋",
               "strike": "420",
               "lossProb": "30%",
               "recommended": false,
-              "trend": "강보합"
+              "trend": "하락"
             }
           ],
           "expiry": "2026-12-24",
@@ -2182,49 +2190,49 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "575",
+              "strike": "565",
               "lossProb": "1%",
               "recommended": false,
-              "trend": "강보합",
-              "price": "0.135",
-              "margin": 91
+              "trend": "하락"
             },
             {
               "type": "콜",
-              "strike": "530",
+              "strike": "520",
               "lossProb": "10%",
               "recommended": false,
-              "trend": "강보합"
+              "trend": "하락"
             },
             {
               "type": "콜",
-              "strike": "515",
+              "strike": "505",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "강보합"
+              "trend": "하락",
+              "price": "0.438",
+              "margin": 260
             },
             {
               "type": "풋",
               "strike": "355",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "강보합",
-              "price": "0.500",
-              "margin": 357
+              "trend": "하락",
+              "price": "0.135",
+              "margin": 92
             },
             {
               "type": "풋",
-              "strike": "395",
+              "strike": "390",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "강보합"
+              "trend": "하락"
             },
             {
               "type": "풋",
               "strike": "400",
               "lossProb": "30%",
               "recommended": false,
-              "trend": "강보합"
+              "trend": "하락"
             }
           ],
           "expiry": "2027-01-22",
@@ -2235,49 +2243,49 @@
           "rows": [
             {
               "type": "콜",
-              "strike": "620",
+              "strike": "610",
               "lossProb": "1%",
               "recommended": false,
-              "trend": "강보합",
-              "price": "0.188",
-              "margin": 115
+              "trend": "하락"
             },
             {
               "type": "콜",
-              "strike": "555",
+              "strike": "545",
               "lossProb": "10%",
               "recommended": false,
-              "trend": "강보합"
+              "trend": "하락"
             },
             {
               "type": "콜",
-              "strike": "535",
+              "strike": "525",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "강보합"
+              "trend": "하락",
+              "price": "0.688",
+              "margin": 256
             },
             {
               "type": "풋",
               "strike": "335",
               "lossProb": "3%",
               "recommended": false,
-              "trend": "강보합",
-              "price": "0.438",
-              "margin": 282
+              "trend": "하락",
+              "price": "0.135",
+              "margin": 59
             },
             {
               "type": "풋",
               "strike": "380",
               "lossProb": "20%",
               "recommended": false,
-              "trend": "강보합"
+              "trend": "하락"
             },
             {
               "type": "풋",
               "strike": "390",
               "lossProb": "30%",
               "recommended": false,
-              "trend": "강보합"
+              "trend": "하락"
             }
           ],
           "expiry": "2027-02-19",
@@ -2299,36 +2307,36 @@
               "type": "콜",
               "trend": "약보합",
               "daysSig": "X",
-              "daysLeft": 7,
+              "daysLeft": 4,
               "yieldSig": "◇",
-              "yieldPct": "3.84%",
-              "rankSig": "O",
-              "monthRank": 1,
+              "yieldPct": "3.67%",
+              "rankSig": "◇",
+              "monthRank": 2,
               "evalScore": null,
               "recommended": false,
               "strike": "7450",
-              "price": "1.375(0.19)",
-              "qty": "0.16(1)",
-              "margin": 7339,
-              "profit": 21079,
+              "price": "0.65(0.11)",
+              "qty": "0.19(1)",
+              "margin": 6035,
+              "profit": 9965,
               "lossPct": "20.00%"
             },
             {
               "type": "풋",
               "trend": "약보합",
               "daysSig": "X",
-              "daysLeft": 7,
+              "daysLeft": 4,
               "yieldSig": "O",
-              "yieldPct": "24.54%",
+              "yieldPct": "23.20%",
               "rankSig": "O",
               "monthRank": 1,
               "evalScore": null,
               "recommended": false,
-              "strike": "6200",
-              "price": "5.85(0.87)",
-              "qty": "0.18(1)",
-              "margin": 5056,
-              "profit": 89681,
+              "strike": "6300",
+              "price": "1.9(0.32)",
+              "qty": "0.19(1)",
+              "margin": 2975,
+              "profit": 29127,
               "lossPct": "1.00%"
             }
           ]
@@ -2340,36 +2348,36 @@
               "type": "콜",
               "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 98,
-              "yieldSig": "X",
-              "yieldPct": "1.80%",
-              "rankSig": "◇",
-              "monthRank": 2,
+              "daysLeft": 95,
+              "yieldSig": "◇",
+              "yieldPct": "3.78%",
+              "rankSig": "O",
+              "monthRank": 1,
               "evalScore": null,
-              "recommended": false,
-              "strike": "8300",
-              "price": "4(0.56)",
-              "qty": "0.16(1)",
-              "margin": 3355,
-              "profit": 61320,
+              "recommended": true,
+              "strike": "8350",
+              "price": "3.375(0.56)",
+              "qty": "0.19(1)",
+              "margin": 1385,
+              "profit": 51739,
               "lossPct": "20.00%"
             },
             {
               "type": "풋",
               "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 98,
+              "daysLeft": 95,
               "yieldSig": "O",
-              "yieldPct": "5.60%",
+              "yieldPct": "14.25%",
               "rankSig": "◇",
               "monthRank": 2,
               "evalScore": null,
               "recommended": true,
-              "strike": "4250",
-              "price": "13.25(1.97)",
-              "qty": "0.18(1)",
-              "margin": 3603,
-              "profit": 203123,
+              "strike": "4300",
+              "price": "9.7(1.62)",
+              "qty": "0.19(1)",
+              "margin": 1068,
+              "profit": 148701,
               "lossPct": "1.00%"
             }
           ]
@@ -2381,36 +2389,36 @@
               "type": "콜",
               "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 188,
+              "daysLeft": 185,
               "yieldSig": "X",
-              "yieldPct": "1.58%",
+              "yieldPct": "1.65%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
-              "strike": "8850",
-              "price": "5.025(0.7)",
-              "qty": "0.16(1)",
-              "margin": 2515,
-              "profit": 77033,
+              "strike": "8900",
+              "price": "4.6(0.77)",
+              "qty": "0.19(1)",
+              "margin": 2235,
+              "profit": 70518,
               "lossPct": "20.00%"
             },
             {
               "type": "풋",
               "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 188,
+              "daysLeft": 185,
               "yieldSig": "◇",
-              "yieldPct": "4.46%",
+              "yieldPct": "4.13%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
-              "strike": "3450",
-              "price": "14.3(2.13)",
-              "qty": "0.18(1)",
-              "margin": 2548,
-              "profit": 219219,
+              "strike": "3600",
+              "price": "13.65(2.28)",
+              "qty": "0.19(1)",
+              "margin": 2665,
+              "profit": 209255,
               "lossPct": "1.00%"
             }
           ]
@@ -2418,7 +2426,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 10,
       "name": "호주달러",
       "avgPct": 0,
       "months": [
@@ -2429,17 +2437,17 @@
               "type": "콜",
               "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 28,
+              "daysLeft": 25,
               "yieldSig": "X",
-              "yieldPct": "0.62%",
+              "yieldPct": "0.66%",
               "rankSig": "◇",
               "monthRank": 2,
               "evalScore": null,
               "recommended": false,
               "strike": "0.6900",
-              "price": "0.0000625(0.00009)",
-              "qty": "1.72(1)",
-              "margin": 559,
+              "price": "0.0000625(0.0001)",
+              "qty": "1.97(1)",
+              "margin": 589,
               "profit": 22448,
               "lossPct": "20.00%"
             },
@@ -2447,18 +2455,18 @@
               "type": "풋",
               "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 28,
+              "daysLeft": 25,
               "yieldSig": "X",
-              "yieldPct": "0.86%",
+              "yieldPct": "0.97%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
-              "strike": "0.5950",
-              "price": "0.000075(0.00012)",
-              "qty": "1.97(1)",
-              "margin": 559,
-              "profit": 26937,
+              "strike": "0.6000",
+              "price": "0.0000625(0.00006)",
+              "qty": "2.09(2)",
+              "margin": 403,
+              "profit": 22448,
               "lossPct": "3.00%"
             }
           ]
@@ -2470,36 +2478,36 @@
               "type": "콜",
               "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 56,
+              "daysLeft": 53,
               "yieldSig": "X",
-              "yieldPct": "0.54%",
+              "yieldPct": "0.40%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
               "strike": "0.7000",
-              "price": "0.000075(0.0001)",
-              "qty": "1.72(1)",
-              "margin": 447,
-              "profit": 26937,
+              "price": "0.0000625(0.0001)",
+              "qty": "1.97(1)",
+              "margin": 462,
+              "profit": 22448,
               "lossPct": "20.00%"
             },
             {
               "type": "풋",
               "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 56,
-              "yieldSig": "◇",
-              "yieldPct": "4.72%",
-              "rankSig": "O",
-              "monthRank": 1,
+              "daysLeft": 53,
+              "yieldSig": "X",
+              "yieldPct": "1.43%",
+              "rankSig": "◇",
+              "monthRank": 2,
               "evalScore": null,
-              "recommended": true,
-              "strike": "0.5700",
-              "price": "0.0002(0.00031)",
-              "qty": "1.97(1)",
-              "margin": 193,
-              "profit": 71832,
+              "recommended": false,
+              "strike": "0.5750",
+              "price": "0.000075(0.00007)",
+              "qty": "2.09(2)",
+              "margin": 179,
+              "profit": 26937,
               "lossPct": "3.00%"
             }
           ]
@@ -2511,35 +2519,35 @@
               "type": "콜",
               "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 84,
+              "daysLeft": 81,
               "yieldSig": "X",
-              "yieldPct": "1.53%",
+              "yieldPct": "1.32%",
               "rankSig": "O",
               "monthRank": 1,
               "evalScore": null,
               "recommended": false,
               "strike": "0.7100",
-              "price": "0.0002(0.00028)",
-              "qty": "1.72(1)",
-              "margin": 397,
-              "profit": 71832,
+              "price": "0.000175(0.00029)",
+              "qty": "1.97(1)",
+              "margin": 406,
+              "profit": 62853,
               "lossPct": "20.00%"
             },
             {
               "type": "풋",
               "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 84,
+              "daysLeft": 81,
               "yieldSig": "◇",
-              "yieldPct": "3.71%",
-              "rankSig": "◇",
-              "monthRank": 2,
+              "yieldPct": "3.79%",
+              "rankSig": "O",
+              "monthRank": 1,
               "evalScore": null,
-              "recommended": false,
-              "strike": "0.5550",
-              "price": "0.00025(0.00039)",
-              "qty": "1.97(1)",
-              "margin": 212,
+              "recommended": true,
+              "strike": "0.5600",
+              "price": "0.00025(0.00022)",
+              "qty": "2.09(2)",
+              "margin": 215,
               "profit": 89790,
               "lossPct": "3.00%"
             }
@@ -2558,37 +2566,37 @@
             {
               "type": "콜",
               "trend": "약보합",
-              "daysSig": "O",
-              "daysLeft": 17,
+              "daysSig": "X",
+              "daysLeft": 14,
               "yieldSig": "O",
-              "yieldPct": "6.22%",
+              "yieldPct": "7.01%",
               "rankSig": "O",
               "monthRank": 1,
               "evalScore": null,
-              "recommended": true,
-              "strike": "4095",
-              "price": "4.75(1.07)",
+              "recommended": false,
+              "strike": "4080",
+              "price": "4.35(0.98)",
               "qty": "0.22(1)",
-              "margin": 13385,
-              "profit": 152570,
+              "margin": 13203,
+              "profit": 139722,
               "lossPct": "10.00%"
             },
             {
               "type": "풋",
               "trend": "약보합",
-              "daysSig": "O",
-              "daysLeft": 17,
+              "daysSig": "X",
+              "daysLeft": 14,
               "yieldSig": "O",
-              "yieldPct": "9.04%",
+              "yieldPct": "6.58%",
               "rankSig": "O",
               "monthRank": 1,
               "evalScore": null,
-              "recommended": true,
-              "strike": "3075",
-              "price": "3.05(0.69)",
+              "recommended": false,
+              "strike": "3145",
+              "price": "2(0.45)",
               "qty": "0.22(1)",
-              "margin": 5898,
-              "profit": 97966,
+              "margin": 6416,
+              "profit": 64240,
               "lossPct": "1.00%"
             }
           ]
@@ -2600,36 +2608,36 @@
               "type": "콜",
               "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 46,
+              "daysLeft": 43,
               "yieldSig": "O",
-              "yieldPct": "5.83%",
+              "yieldPct": "6.11%",
               "rankSig": "◇",
               "monthRank": 2,
               "evalScore": null,
-              "recommended": false,
-              "strike": "4355",
-              "price": "9.55(1.75)",
+              "recommended": true,
+              "strike": "4345",
+              "price": "8.9(1.75)",
               "qty": "0.22(1)",
-              "margin": 10641,
-              "profit": 306746,
+              "margin": 10126,
+              "profit": 285868,
               "lossPct": "10.00%"
             },
             {
               "type": "풋",
               "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 46,
+              "daysLeft": 43,
               "yieldSig": "O",
-              "yieldPct": "7.36%",
+              "yieldPct": "5.90%",
               "rankSig": "◇",
               "monthRank": 2,
               "evalScore": null,
-              "recommended": false,
-              "strike": "2800",
-              "price": "5.45(1.22)",
+              "recommended": true,
+              "strike": "2850",
+              "price": "4.2(0.94)",
               "qty": "0.22(1)",
-              "margin": 4801,
-              "profit": 175054,
+              "margin": 4934,
+              "profit": 134904,
               "lossPct": "1.00%"
             }
           ]
@@ -2641,36 +2649,36 @@
               "type": "콜",
               "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 74,
+              "daysLeft": 71,
               "yieldSig": "O",
-              "yieldPct": "5.13%",
+              "yieldPct": "5.50%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
               "strike": "4565",
-              "price": "13.75(1.75)",
+              "price": "12.95(1.75)",
               "qty": "0.22(1)",
-              "margin": 10837,
-              "profit": 441650,
+              "margin": 9921,
+              "profit": 415954,
               "lossPct": "10.00%"
             },
             {
               "type": "풋",
               "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 74,
+              "daysLeft": 71,
               "yieldSig": "◇",
-              "yieldPct": "4.78%",
+              "yieldPct": "4.23%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
-              "strike": "2615",
-              "price": "5.4(1.21)",
+              "strike": "2685",
+              "price": "4.15(0.93)",
               "qty": "0.22(1)",
-              "margin": 4551,
-              "profit": 173448,
+              "margin": 4120,
+              "profit": 133298,
               "lossPct": "1.00%"
             }
           ]
@@ -2687,38 +2695,38 @@
           "rows": [
             {
               "type": "콜",
-              "trend": "약보합",
+              "trend": "하락",
               "daysSig": "X",
-              "daysLeft": 5,
+              "daysLeft": 2,
               "yieldSig": "O",
-              "yieldPct": "18.11%",
+              "yieldPct": "38.64%",
               "rankSig": "O",
               "monthRank": 1,
               "evalScore": null,
               "recommended": false,
-              "strike": "88.0",
-              "price": "0.12(0.07)",
+              "strike": "84.5",
+              "price": "0.055(0.03)",
               "qty": "0.6(1)",
-              "margin": 3876,
-              "profit": 105120,
+              "margin": 2019,
+              "profit": 48180,
               "lossPct": "10.00%"
             },
             {
               "type": "풋",
-              "trend": "약보합",
+              "trend": "하락",
               "daysSig": "X",
-              "daysLeft": 5,
+              "daysLeft": 2,
               "yieldSig": "O",
-              "yieldPct": "24.59%",
+              "yieldPct": "42.97%",
               "rankSig": "O",
               "monthRank": 1,
               "evalScore": null,
               "recommended": false,
-              "strike": "71.5",
-              "price": "0.075(0.04)",
+              "strike": "69.5",
+              "price": "0.05(0.03)",
               "qty": "0.6(1)",
-              "margin": 1757,
-              "profit": 65700,
+              "margin": 1641,
+              "profit": 43800,
               "lossPct": "3.00%"
             }
           ]
@@ -2728,38 +2736,38 @@
           "rows": [
             {
               "type": "콜",
-              "trend": "약보합",
+              "trend": "하락",
               "daysSig": "O",
-              "daysLeft": 34,
+              "daysLeft": 31,
               "yieldSig": "O",
-              "yieldPct": "8.52%",
+              "yieldPct": "10.32%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
-              "strike": "98.0",
-              "price": "0.25(0.15)",
+              "strike": "95.0",
+              "price": "0.195(0.12)",
               "qty": "0.6(1)",
-              "margin": 2557,
-              "profit": 219000,
+              "margin": 1801,
+              "profit": 170820,
               "lossPct": "10.00%"
             },
             {
               "type": "풋",
-              "trend": "약보합",
+              "trend": "하락",
               "daysSig": "O",
-              "daysLeft": 34,
+              "daysLeft": 31,
               "yieldSig": "O",
-              "yieldPct": "7.35%",
-              "rankSig": "X",
-              "monthRank": 3,
+              "yieldPct": "10.74%",
+              "rankSig": "◇",
+              "monthRank": 2,
               "evalScore": null,
               "recommended": false,
-              "strike": "57.5",
-              "price": "0.08(0.05)",
+              "strike": "54.0",
+              "price": "0.1(0.06)",
               "qty": "0.6(1)",
-              "margin": 925,
-              "profit": 70080,
+              "margin": 874,
+              "profit": 87600,
               "lossPct": "3.00%"
             }
           ]
@@ -2769,38 +2777,38 @@
           "rows": [
             {
               "type": "콜",
-              "trend": "약보합",
+              "trend": "하락",
               "daysSig": "O",
-              "daysLeft": 68,
+              "daysLeft": 65,
               "yieldSig": "O",
-              "yieldPct": "10.19%",
+              "yieldPct": "10.71%",
               "rankSig": "◇",
               "monthRank": 2,
               "evalScore": null,
               "recommended": true,
-              "strike": "104.5",
-              "price": "0.435(0.17)",
+              "strike": "102.0",
+              "price": "0.35(0.17)",
               "qty": "0.6(1)",
-              "margin": 1871,
-              "profit": 381060,
+              "margin": 1495,
+              "profit": 306600,
               "lossPct": "10.00%"
             },
             {
               "type": "풋",
-              "trend": "약보합",
+              "trend": "하락",
               "daysSig": "O",
-              "daysLeft": 68,
+              "daysLeft": 65,
               "yieldSig": "O",
-              "yieldPct": "8.85%",
-              "rankSig": "◇",
-              "monthRank": 2,
+              "yieldPct": "9.55%",
+              "rankSig": "X",
+              "monthRank": 3,
               "evalScore": null,
-              "recommended": true,
-              "strike": "45.5",
-              "price": "0.075(0.04)",
+              "recommended": false,
+              "strike": "42.0",
+              "price": "0.08(0.05)",
               "qty": "0.6(1)",
-              "margin": 359,
-              "profit": 65700,
+              "margin": 372,
+              "profit": 70080,
               "lossPct": "3.00%"
             }
           ]
@@ -2817,38 +2825,38 @@
           "rows": [
             {
               "type": "콜",
-              "trend": "상승",
-              "daysSig": "O",
-              "daysLeft": 17,
+              "trend": "강보합",
+              "daysSig": "X",
+              "daysLeft": 14,
               "yieldSig": "O",
-              "yieldPct": "59.73%",
+              "yieldPct": "44.41%",
               "rankSig": "O",
               "monthRank": 1,
               "evalScore": null,
               "recommended": false,
-              "strike": "5.65",
-              "price": "0.0685(0.01)",
-              "qty": "1.03(1)",
-              "margin": 2015,
-              "profit": 1470147,
+              "strike": "5.35",
+              "price": "0.045(0.012)",
+              "qty": "1.17(1)",
+              "margin": 2157,
+              "profit": 965790,
               "lossPct": "1.00%"
             },
             {
               "type": "풋",
-              "trend": "상승",
-              "daysSig": "O",
-              "daysLeft": 17,
+              "trend": "강보합",
+              "daysSig": "X",
+              "daysLeft": 14,
               "yieldSig": "O",
-              "yieldPct": "36.91%",
+              "yieldPct": "48.74%",
               "rankSig": "O",
               "monthRank": 1,
               "evalScore": null,
-              "recommended": true,
-              "strike": "3.30",
-              "price": "0.0395(0.011)",
-              "qty": "1.17(1)",
-              "margin": 1874,
-              "profit": 847749,
+              "recommended": false,
+              "strike": "3.20",
+              "price": "0.028(0.012)",
+              "qty": "1.25(1)",
+              "margin": 1218,
+              "profit": 600936,
               "lossPct": "20.00%"
             }
           ]
@@ -2858,38 +2866,38 @@
           "rows": [
             {
               "type": "콜",
-              "trend": "상승",
+              "trend": "강보합",
               "daysSig": "O",
-              "daysLeft": 46,
+              "daysLeft": 43,
               "yieldSig": "O",
-              "yieldPct": "42.61%",
+              "yieldPct": "34.25%",
               "rankSig": "◇",
               "monthRank": 2,
               "evalScore": null,
-              "recommended": false,
-              "strike": "5.65",
-              "price": "0.143(0.01)",
-              "qty": "1.03(1)",
-              "margin": 2184,
-              "profit": 3069066,
+              "recommended": true,
+              "strike": "5.50",
+              "price": "0.117(0.012)",
+              "qty": "1.17(1)",
+              "margin": 2377,
+              "profit": 2511054,
               "lossPct": "1.00%"
             },
             {
               "type": "풋",
-              "trend": "상승",
+              "trend": "강보합",
               "daysSig": "O",
-              "daysLeft": 46,
+              "daysLeft": 43,
               "yieldSig": "O",
-              "yieldPct": "28.50%",
+              "yieldPct": "29.98%",
               "rankSig": "◇",
               "monthRank": 2,
               "evalScore": null,
-              "recommended": false,
-              "strike": "2.45",
-              "price": "0.043(0.011)",
-              "qty": "1.17(1)",
-              "margin": 977,
-              "profit": 922866,
+              "recommended": true,
+              "strike": "2.40",
+              "price": "0.0345(0.012)",
+              "qty": "1.25(1)",
+              "margin": 796,
+              "profit": 740439,
               "lossPct": "20.00%"
             }
           ]
@@ -2899,38 +2907,38 @@
           "rows": [
             {
               "type": "콜",
-              "trend": "상승",
+              "trend": "강보합",
               "daysSig": "O",
-              "daysLeft": 74,
+              "daysLeft": 71,
               "yieldSig": "O",
-              "yieldPct": "23.37%",
+              "yieldPct": "18.31%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
-              "strike": "4.65",
-              "price": "0.044(0.01)",
-              "qty": "1.03(1)",
-              "margin": 758,
-              "profit": 944328,
+              "strike": "4.60",
+              "price": "0.038(0.012)",
+              "qty": "1.17(1)",
+              "margin": 870,
+              "profit": 815556,
               "lossPct": "1.00%"
             },
             {
               "type": "풋",
-              "trend": "상승",
+              "trend": "강보합",
               "daysSig": "O",
-              "daysLeft": 74,
+              "daysLeft": 71,
               "yieldSig": "O",
-              "yieldPct": "15.61%",
+              "yieldPct": "15.01%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
               "strike": "1.60",
-              "price": "0.011(0.01)",
-              "qty": "1.17(1)",
-              "margin": 278,
-              "profit": 236082,
+              "price": "0.0095(0.01)",
+              "qty": "1.25(1)",
+              "margin": 259,
+              "profit": 203889,
               "lossPct": "20.00%"
             }
           ]
@@ -2938,7 +2946,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 7,
       "name": "대두",
       "avgPct": 0,
       "months": [
@@ -2949,17 +2957,17 @@
               "type": "콜",
               "trend": "강보합",
               "daysSig": "X",
-              "daysLeft": 13,
+              "daysLeft": 10,
               "yieldSig": "X",
-              "yieldPct": "0.06%",
+              "yieldPct": "0.07%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
-              "strike": "1410",
+              "strike": "1390",
               "price": "0.0625(0.09)",
               "qty": "2.87(2)",
-              "margin": 550,
+              "margin": 549,
               "profit": 13094,
               "lossPct": "1.00%"
             },
@@ -2967,18 +2975,18 @@
               "type": "풋",
               "trend": "강보합",
               "daysSig": "X",
-              "daysLeft": 13,
+              "daysLeft": 10,
               "yieldSig": "X",
-              "yieldPct": "0.82%",
+              "yieldPct": "2.42%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
               "strike": "1190",
-              "price": "0.135(0.19)",
+              "price": "0.25(0.36)",
               "qty": "2.87(2)",
-              "margin": 1055,
-              "profit": 28284,
+              "margin": 1179,
+              "profit": 52378,
               "lossPct": "20.00%"
             }
           ]
@@ -2990,36 +2998,36 @@
               "type": "콜",
               "trend": "강보합",
               "daysSig": "O",
-              "daysLeft": 42,
+              "daysLeft": 39,
               "yieldSig": "◇",
-              "yieldPct": "3.56%",
-              "rankSig": "O",
-              "monthRank": 1,
+              "yieldPct": "3.23%",
+              "rankSig": "◇",
+              "monthRank": 2,
               "evalScore": null,
-              "recommended": true,
-              "strike": "1510",
-              "price": "0.375(0.54)",
+              "recommended": false,
+              "strike": "1500",
+              "price": "0.3125(0.45)",
               "qty": "2.87(2)",
-              "margin": 316,
-              "profit": 78566,
+              "margin": 301,
+              "profit": 65472,
               "lossPct": "1.00%"
             },
             {
               "type": "풋",
               "trend": "강보합",
               "daysSig": "O",
-              "daysLeft": 42,
+              "daysLeft": 39,
               "yieldSig": "◇",
-              "yieldPct": "4.99%",
+              "yieldPct": "4.78%",
               "rankSig": "O",
               "monthRank": 1,
               "evalScore": null,
               "recommended": true,
               "strike": "1140",
-              "price": "1(1.44)",
+              "price": "0.9375(1.35)",
               "qty": "2.87(2)",
-              "margin": 673,
-              "profit": 209510,
+              "margin": 706,
+              "profit": 196416,
               "lossPct": "20.00%"
             }
           ]
@@ -3031,36 +3039,36 @@
               "type": "콜",
               "trend": "강보합",
               "daysSig": "O",
-              "daysLeft": 70,
+              "daysLeft": 67,
               "yieldSig": "◇",
-              "yieldPct": "3.00%",
-              "rankSig": "◇",
-              "monthRank": 2,
+              "yieldPct": "3.60%",
+              "rankSig": "O",
+              "monthRank": 1,
               "evalScore": null,
-              "recommended": false,
-              "strike": "1590",
-              "price": "0.4375(0.63)",
+              "recommended": true,
+              "strike": "1570",
+              "price": "0.5(0.72)",
               "qty": "2.87(2)",
-              "margin": 270,
-              "profit": 91661,
+              "margin": 274,
+              "profit": 104755,
               "lossPct": "1.00%"
             },
             {
               "type": "풋",
               "trend": "강보합",
               "daysSig": "O",
-              "daysLeft": 70,
+              "daysLeft": 67,
               "yieldSig": "◇",
-              "yieldPct": "4.44%",
+              "yieldPct": "4.45%",
               "rankSig": "◇",
               "monthRank": 2,
               "evalScore": null,
               "recommended": false,
-              "strike": "1110",
-              "price": "1.25(1.72)",
+              "strike": "1100",
+              "price": "1.125(1.62)",
               "qty": "2.87(2)",
-              "margin": 574,
-              "profit": 261888,
+              "margin": 536,
+              "profit": 235699,
               "lossPct": "20.00%"
             }
           ]
@@ -3068,7 +3076,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 8,
       "name": "10년국채",
       "avgPct": 0,
       "months": [
@@ -3079,17 +3087,17 @@
               "type": "콜",
               "trend": "강보합",
               "daysSig": "X",
-              "daysLeft": 13,
+              "daysLeft": 10,
               "yieldSig": "X",
               "yieldPct": "0.00%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
-              "strike": "110.0",
+              "strike": "109.5",
               "price": "0",
               "qty": "2.49(2)",
-              "margin": 826,
+              "margin": 1069,
               "profit": 0,
               "lossPct": "3.00%"
             },
@@ -3097,17 +3105,17 @@
               "type": "풋",
               "trend": "강보합",
               "daysSig": "X",
-              "daysLeft": 13,
+              "daysLeft": 10,
               "yieldSig": "X",
               "yieldPct": "0.00%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
-              "strike": "104.0",
+              "strike": "104.5",
               "price": "0.00",
               "qty": "2.49(2)",
-              "margin": 1172,
+              "margin": 1242,
               "profit": 0,
               "lossPct": "10.00%"
             }
@@ -3120,17 +3128,17 @@
               "type": "콜",
               "trend": "강보합",
               "daysSig": "O",
-              "daysLeft": 42,
+              "daysLeft": 39,
               "yieldSig": "◇",
-              "yieldPct": "3.00%",
-              "rankSig": "◇",
-              "monthRank": 2,
+              "yieldPct": "2.95%",
+              "rankSig": "O",
+              "monthRank": 1,
               "evalScore": null,
-              "recommended": false,
+              "recommended": true,
               "strike": "112.0",
               "price": "2(2.49)",
               "qty": "2.49(2)",
-              "margin": 672,
+              "margin": 737,
               "profit": 113606,
               "lossPct": "3.00%"
             },
@@ -3138,17 +3146,17 @@
               "type": "풋",
               "trend": "강보합",
               "daysSig": "O",
-              "daysLeft": 42,
-              "yieldSig": "X",
-              "yieldPct": "2.28%",
-              "rankSig": "◇",
-              "monthRank": 2,
+              "daysLeft": 39,
+              "yieldSig": "◇",
+              "yieldPct": "2.77%",
+              "rankSig": "O",
+              "monthRank": 1,
               "evalScore": null,
-              "recommended": false,
+              "recommended": true,
               "strike": "102.5",
               "price": "2(2.49)",
               "qty": "2.49(2)",
-              "margin": 885,
+              "margin": 786,
               "profit": 113606,
               "lossPct": "10.00%"
             }
@@ -3161,36 +3169,36 @@
               "type": "콜",
               "trend": "강보합",
               "daysSig": "O",
-              "daysLeft": 70,
+              "daysLeft": 67,
               "yieldSig": "◇",
-              "yieldPct": "3.62%",
-              "rankSig": "O",
-              "monthRank": 1,
+              "yieldPct": "2.84%",
+              "rankSig": "◇",
+              "monthRank": 2,
               "evalScore": null,
-              "recommended": true,
+              "recommended": false,
               "strike": "113.5",
-              "price": "4(4.98)",
+              "price": "3(3.74)",
               "qty": "2.49(2)",
-              "margin": 705,
-              "profit": 227213,
+              "margin": 692,
+              "profit": 170409,
               "lossPct": "3.00%"
             },
             {
               "type": "풋",
               "trend": "강보합",
               "daysSig": "O",
-              "daysLeft": 70,
+              "daysLeft": 67,
               "yieldSig": "◇",
-              "yieldPct": "3.19%",
-              "rankSig": "O",
-              "monthRank": 1,
+              "yieldPct": "2.74%",
+              "rankSig": "◇",
+              "monthRank": 2,
               "evalScore": null,
-              "recommended": true,
+              "recommended": false,
               "strike": "101.5",
-              "price": "4(4.98)",
+              "price": "3(3.74)",
               "qty": "2.49(2)",
-              "margin": 800,
-              "profit": 227213,
+              "margin": 717,
+              "profit": 170409,
               "lossPct": "10.00%"
             }
           ]
@@ -3198,7 +3206,7 @@
       ]
     },
     {
-      "rank": 5,
+      "rank": 6,
       "name": "유로FX",
       "avgPct": 0,
       "months": [
@@ -3207,38 +3215,38 @@
           "rows": [
             {
               "type": "콜",
-              "trend": "하락",
+              "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 28,
+              "daysLeft": 25,
               "yieldSig": "◇",
-              "yieldPct": "4.17%",
+              "yieldPct": "3.70%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
               "strike": "1.1300",
-              "price": "0.00015(0.00016)",
+              "price": "0.000125(0.00014)",
               "qty": "1.36(1)",
-              "margin": 405,
-              "profit": 53381,
+              "margin": 410,
+              "profit": 44484,
               "lossPct": "20.00%"
             },
             {
               "type": "풋",
-              "trend": "하락",
+              "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 28,
+              "daysLeft": 25,
               "yieldSig": "X",
-              "yieldPct": "0.45%",
-              "rankSig": "X",
-              "monthRank": 3,
+              "yieldPct": "2.36%",
+              "rankSig": "◇",
+              "monthRank": 2,
               "evalScore": null,
               "recommended": false,
-              "strike": "1.0150",
-              "price": "0.0000375(0.00005)",
+              "strike": "1.0200",
+              "price": "0.0000625(0.00008)",
               "qty": "1.56(1)",
-              "margin": 405,
-              "profit": 13345,
+              "margin": 245,
+              "profit": 22242,
               "lossPct": "3.00%"
             }
           ]
@@ -3248,38 +3256,38 @@
           "rows": [
             {
               "type": "콜",
-              "trend": "하락",
+              "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 56,
+              "daysLeft": 53,
               "yieldSig": "◇",
-              "yieldPct": "4.80%",
-              "rankSig": "O",
-              "monthRank": 1,
+              "yieldPct": "4.61%",
+              "rankSig": "◇",
+              "monthRank": 2,
               "evalScore": null,
-              "recommended": true,
+              "recommended": false,
               "strike": "1.1450",
-              "price": "0.0003(0.00033)",
+              "price": "0.000275(0.0003)",
               "qty": "1.36(1)",
               "margin": 385,
-              "profit": 106763,
+              "profit": 97866,
               "lossPct": "20.00%"
             },
             {
               "type": "풋",
-              "trend": "하락",
+              "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 56,
-              "yieldSig": "O",
-              "yieldPct": "5.50%",
-              "rankSig": "O",
-              "monthRank": 1,
+              "daysLeft": 53,
+              "yieldSig": "X",
+              "yieldPct": "2.13%",
+              "rankSig": "X",
+              "monthRank": 3,
               "evalScore": null,
               "recommended": false,
               "strike": "0.9950",
-              "price": "0.000175(0.00022)",
+              "price": "0.000075(0.00009)",
               "qty": "1.56(1)",
-              "margin": 184,
-              "profit": 62278,
+              "margin": 170,
+              "profit": 26691,
               "lossPct": "3.00%"
             }
           ]
@@ -3289,38 +3297,38 @@
           "rows": [
             {
               "type": "콜",
-              "trend": "하락",
+              "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 84,
+              "daysLeft": 81,
               "yieldSig": "◇",
-              "yieldPct": "4.44%",
-              "rankSig": "◇",
-              "monthRank": 2,
+              "yieldPct": "4.87%",
+              "rankSig": "O",
+              "monthRank": 1,
               "evalScore": null,
-              "recommended": false,
+              "recommended": true,
               "strike": "1.1600",
               "price": "0.000375(0.00041)",
               "qty": "1.36(1)",
-              "margin": 353,
+              "margin": 334,
               "profit": 133453,
               "lossPct": "20.00%"
             },
             {
               "type": "풋",
-              "trend": "하락",
+              "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 84,
+              "daysLeft": 81,
               "yieldSig": "◇",
-              "yieldPct": "4.72%",
-              "rankSig": "◇",
-              "monthRank": 2,
+              "yieldPct": "4.50%",
+              "rankSig": "O",
+              "monthRank": 1,
               "evalScore": null,
-              "recommended": false,
+              "recommended": true,
               "strike": "0.9750",
-              "price": "0.000225(0.00028)",
+              "price": "0.0002(0.00025)",
               "qty": "1.56(1)",
-              "margin": 190,
-              "profit": 80072,
+              "margin": 181,
+              "profit": 71175,
               "lossPct": "3.00%"
             }
           ]
@@ -3337,37 +3345,37 @@
           "rows": [
             {
               "type": "콜",
-              "trend": "하락",
+              "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 28,
+              "daysLeft": 25,
               "yieldSig": "X",
-              "yieldPct": "2.07%",
+              "yieldPct": "1.53%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
               "strike": "6600",
-              "price": "2.5(3.05)",
-              "qty": "1.44(1)",
-              "margin": 1462,
-              "profit": 82125,
+              "price": "1.75(3.14)",
+              "qty": "1.8(1)",
+              "margin": 1483,
+              "profit": 57488,
               "lossPct": "10.00%"
             },
             {
               "type": "풋",
-              "trend": "하락",
+              "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 28,
+              "daysLeft": 25,
               "yieldSig": "X",
-              "yieldPct": "0.23%",
+              "yieldPct": "0.26%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
               "strike": "5900",
-              "price": "0.5(0.65)",
-              "qty": "1.53(1)",
-              "margin": 1538,
+              "price": "0.5(0.9)",
+              "qty": "1.8(1)",
+              "margin": 1492,
               "profit": 16425,
               "lossPct": "3.00%"
             }
@@ -3378,37 +3386,37 @@
           "rows": [
             {
               "type": "콜",
-              "trend": "하락",
+              "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 56,
+              "daysLeft": 53,
               "yieldSig": "◇",
-              "yieldPct": "2.88%",
+              "yieldPct": "2.57%",
               "rankSig": "O",
               "monthRank": 1,
               "evalScore": null,
               "recommended": true,
               "strike": "6700",
-              "price": "5.5(6.72)",
-              "qty": "1.44(1)",
-              "margin": 1224,
-              "profit": 180675,
+              "price": "4.75(8.53)",
+              "qty": "1.8(1)",
+              "margin": 1241,
+              "profit": 156038,
               "lossPct": "10.00%"
             },
             {
               "type": "풋",
-              "trend": "하락",
+              "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 56,
+              "daysLeft": 53,
               "yieldSig": "X",
-              "yieldPct": "0.26%",
+              "yieldPct": "0.30%",
               "rankSig": "◇",
               "monthRank": 2,
               "evalScore": null,
               "recommended": false,
               "strike": "5750",
-              "price": "0.625(0.81)",
-              "qty": "1.53(1)",
-              "margin": 991,
+              "price": "0.625(1.12)",
+              "qty": "1.8(1)",
+              "margin": 923,
               "profit": 20531,
               "lossPct": "3.00%"
             }
@@ -3419,37 +3427,37 @@
           "rows": [
             {
               "type": "콜",
-              "trend": "하락",
+              "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 84,
-              "yieldSig": "◇",
-              "yieldPct": "2.66%",
+              "daysLeft": 81,
+              "yieldSig": "X",
+              "yieldPct": "2.41%",
               "rankSig": "◇",
               "monthRank": 2,
               "evalScore": null,
               "recommended": false,
               "strike": "6800",
-              "price": "6.5(7.94)",
-              "qty": "1.44(1)",
-              "margin": 1049,
-              "profit": 213525,
+              "price": "5.75(10.33)",
+              "qty": "1.8(1)",
+              "margin": 1059,
+              "profit": 188888,
               "lossPct": "10.00%"
             },
             {
               "type": "풋",
-              "trend": "하락",
+              "trend": "약보합",
               "daysSig": "O",
-              "daysLeft": 84,
+              "daysLeft": 81,
               "yieldSig": "X",
-              "yieldPct": "0.30%",
+              "yieldPct": "0.38%",
               "rankSig": "O",
               "monthRank": 1,
               "evalScore": null,
               "recommended": false,
               "strike": "5650",
-              "price": "0.75(0.97)",
-              "qty": "1.53(1)",
-              "margin": 754,
+              "price": "0.75(1.35)",
+              "qty": "1.8(1)",
+              "margin": 620,
               "profit": 24638,
               "lossPct": "3.00%"
             }
@@ -3458,7 +3466,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 9,
       "name": "밀",
       "avgPct": 0,
       "months": [
@@ -3469,36 +3477,36 @@
               "type": "콜",
               "trend": "하락",
               "daysSig": "X",
-              "daysLeft": 13,
-              "yieldSig": "◇",
-              "yieldPct": "3.08%",
+              "daysLeft": 10,
+              "yieldSig": "X",
+              "yieldPct": "1.97%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
-              "strike": "640",
-              "price": "0.3125(0.3)",
-              "qty": "2.26(2)",
-              "margin": 947,
-              "profit": 64559,
+              "strike": "630",
+              "price": "0.1875(0.3)",
+              "qty": "1.98(1)",
+              "margin": 973,
+              "profit": 38736,
               "lossPct": "10.00%"
             },
             {
               "type": "풋",
               "trend": "하락",
               "daysSig": "X",
-              "daysLeft": 13,
+              "daysLeft": 10,
               "yieldSig": "X",
-              "yieldPct": "0.04%",
-              "rankSig": "O",
-              "monthRank": 1,
+              "yieldPct": "0.00%",
+              "rankSig": "X",
+              "monthRank": 3,
               "evalScore": null,
               "recommended": false,
               "strike": "495",
-              "price": "0.0625(0.06)",
-              "qty": "2.41(2)",
-              "margin": 803,
-              "profit": 12912,
+              "price": "0.03125(0.03)",
+              "qty": "2.26(2)",
+              "margin": 1001,
+              "profit": 6456,
               "lossPct": "3.00%"
             }
           ]
@@ -3510,25 +3518,25 @@
               "type": "콜",
               "trend": "하락",
               "daysSig": "O",
-              "daysLeft": 42,
-              "yieldSig": "◇",
-              "yieldPct": "4.06%",
-              "rankSig": "◇",
-              "monthRank": 2,
+              "daysLeft": 39,
+              "yieldSig": "O",
+              "yieldPct": "5.50%",
+              "rankSig": "O",
+              "monthRank": 1,
               "evalScore": null,
-              "recommended": false,
-              "strike": "695",
-              "price": "0.8125(0.78)",
-              "qty": "2.26(2)",
-              "margin": 662,
-              "profit": 167854,
+              "recommended": true,
+              "strike": "680",
+              "price": "1.0625(1.68)",
+              "qty": "1.98(1)",
+              "margin": 701,
+              "profit": 219502,
               "lossPct": "10.00%"
             },
             {
               "type": "풋",
               "trend": "하락",
               "daysSig": "O",
-              "daysLeft": 42,
+              "daysLeft": 39,
               "yieldSig": "X",
               "yieldPct": "0.03%",
               "rankSig": "◇",
@@ -3537,8 +3545,8 @@
               "recommended": false,
               "strike": "445",
               "price": "0.0625(0.06)",
-              "qty": "2.41(2)",
-              "margin": 339,
+              "qty": "2.26(2)",
+              "margin": 403,
               "profit": 12912,
               "lossPct": "3.00%"
             }
@@ -3551,35 +3559,35 @@
               "type": "콜",
               "trend": "하락",
               "daysSig": "O",
-              "daysLeft": 70,
-              "yieldSig": "◇",
-              "yieldPct": "4.66%",
-              "rankSig": "O",
-              "monthRank": 1,
+              "daysLeft": 67,
+              "yieldSig": "O",
+              "yieldPct": "5.29%",
+              "rankSig": "◇",
+              "monthRank": 2,
               "evalScore": null,
-              "recommended": true,
-              "strike": "725",
-              "price": "1.5(1.16)",
-              "qty": "2.26(2)",
-              "margin": 662,
-              "profit": 309885,
+              "recommended": false,
+              "strike": "710",
+              "price": "1.6875(1.92)",
+              "qty": "1.98(1)",
+              "margin": 689,
+              "profit": 348621,
               "lossPct": "10.00%"
             },
             {
               "type": "풋",
               "trend": "하락",
               "daysSig": "O",
-              "daysLeft": 70,
+              "daysLeft": 67,
               "yieldSig": "X",
-              "yieldPct": "0.02%",
-              "rankSig": "X",
-              "monthRank": 3,
+              "yieldPct": "0.03%",
+              "rankSig": "O",
+              "monthRank": 1,
               "evalScore": null,
               "recommended": false,
-              "strike": "420",
+              "strike": "415",
               "price": "0.0625(0.06)",
-              "qty": "2.41(2)",
-              "margin": 232,
+              "qty": "2.26(2)",
+              "margin": 200,
               "profit": 12912,
               "lossPct": "3.00%"
             }
@@ -3588,7 +3596,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 5,
       "name": "옥수수",
       "avgPct": 0,
       "months": [
@@ -3597,39 +3605,39 @@
           "rows": [
             {
               "type": "콜",
-              "trend": "강보합",
+              "trend": "하락",
               "daysSig": "X",
-              "daysLeft": 13,
+              "daysLeft": 10,
               "yieldSig": "X",
               "yieldPct": "0.00%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
-              "strike": "525",
+              "strike": "490",
               "price": "0.03125(0.04)",
               "qty": "5.84(5)",
-              "margin": 75,
+              "margin": 347,
               "profit": 13323,
-              "lossPct": "1.00%"
+              "lossPct": "10.00%"
             },
             {
               "type": "풋",
-              "trend": "강보합",
+              "trend": "하락",
               "daysSig": "X",
-              "daysLeft": 13,
+              "daysLeft": 10,
               "yieldSig": "X",
-              "yieldPct": "1.50%",
+              "yieldPct": "0.00%",
               "rankSig": "X",
               "monthRank": 3,
               "evalScore": null,
               "recommended": false,
-              "strike": "415",
-              "price": "0.135(0.16)",
+              "strike": "390",
+              "price": "0.03125(0.04)",
               "qty": "5.84(5)",
-              "margin": 579,
-              "profit": 57553,
-              "lossPct": "20.00%"
+              "margin": 206,
+              "profit": 13323,
+              "lossPct": "3.00%"
             }
           ]
         },
@@ -3638,39 +3646,39 @@
           "rows": [
             {
               "type": "콜",
-              "trend": "강보합",
+              "trend": "하락",
               "daysSig": "O",
-              "daysLeft": 42,
-              "yieldSig": "◇",
-              "yieldPct": "2.95%",
+              "daysLeft": 39,
+              "yieldSig": "O",
+              "yieldPct": "5.59%",
               "rankSig": "O",
               "monthRank": 1,
               "evalScore": null,
               "recommended": true,
-              "strike": "575",
-              "price": "0.135(0.16)",
+              "strike": "520",
+              "price": "0.4375(0.51)",
               "qty": "5.84(5)",
-              "margin": 91,
-              "profit": 57553,
-              "lossPct": "1.00%"
+              "margin": 260,
+              "profit": 186515,
+              "lossPct": "10.00%"
             },
             {
               "type": "풋",
-              "trend": "강보합",
+              "trend": "하락",
               "daysSig": "O",
-              "daysLeft": 42,
+              "daysLeft": 39,
               "yieldSig": "◇",
-              "yieldPct": "4.40%",
-              "rankSig": "O",
-              "monthRank": 1,
+              "yieldPct": "3.14%",
+              "rankSig": "◇",
+              "monthRank": 2,
               "evalScore": null,
-              "recommended": true,
-              "strike": "395",
-              "price": "0.5(0.58)",
+              "recommended": false,
+              "strike": "355",
+              "price": "0.135(0.16)",
               "qty": "5.84(5)",
-              "margin": 357,
-              "profit": 213160,
-              "lossPct": "20.00%"
+              "margin": 92,
+              "profit": 57553,
+              "lossPct": "3.00%"
             }
           ]
         },
@@ -3679,39 +3687,39 @@
           "rows": [
             {
               "type": "콜",
-              "trend": "강보합",
+              "trend": "하락",
               "daysSig": "O",
-              "daysLeft": 70,
-              "yieldSig": "X",
-              "yieldPct": "2.38%",
+              "daysLeft": 67,
+              "yieldSig": "O",
+              "yieldPct": "5.49%",
               "rankSig": "◇",
               "monthRank": 2,
               "evalScore": null,
               "recommended": false,
-              "strike": "620",
-              "price": "0.1875(0.22)",
+              "strike": "545",
+              "price": "0.6875(0.68)",
               "qty": "5.84(5)",
-              "margin": 75,
-              "profit": 79935,
-              "lossPct": "1.00%"
+              "margin": 347,
+              "profit": 293095,
+              "lossPct": "10.00%"
             },
             {
               "type": "풋",
-              "trend": "강보합",
+              "trend": "하락",
               "daysSig": "O",
-              "daysLeft": 70,
-              "yieldSig": "◇",
-              "yieldPct": "3.32%",
-              "rankSig": "◇",
-              "monthRank": 2,
+              "daysLeft": 67,
+              "yieldSig": "O",
+              "yieldPct": "5.12%",
+              "rankSig": "O",
+              "monthRank": 1,
               "evalScore": null,
               "recommended": false,
-              "strike": "380",
-              "price": "0.4375(0.51)",
+              "strike": "335",
+              "price": "0.135(0.16)",
               "qty": "5.84(5)",
-              "margin": 282,
-              "profit": 186515,
-              "lossPct": "20.00%"
+              "margin": 59,
+              "profit": 57553,
+              "lossPct": "3.00%"
             }
           ]
         }
@@ -3719,7 +3727,7 @@
     }
   ],
   "sv_phase_note": "시장국면 안내\n\nㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ\n\n1. 신규 진입에 적용되는 사이징과 거리는 각각 '기준수량의 0.x배 진입'과 '기준행사가 프리의 0.x배 진입'을 의미하며 종합적으로 '1회 진입 기준 총 노출량의 0.x * 0.x배 진입'로 개인 1회 진입 노출량을  축소 진입 검토를 의미\nex) 기준계약수 : 10계약, 기준행사가프리 : 10불, 사이징 0.9배, 거리 0.9배일 경우, 기존 10계약 x 10불 = 100불에서\n1회 진입 기준 총 노출은 (10계약 x 0.9) x (10불 x 0.9)\n                                              = 9 x 9 = 81불 진입 권장으로 조정\n\n2. 기존포지션의 '노출량의 0.x배 축소'는 전일 종가와 현재가의 평균으로 기존 초기 보유 포지션 노출량의 0.x배 만큼을 청산하여 포지션 축소 검토를 의미\nex)  기존 초기 보유 포지션 노출량 100불이고 0.3배 축소일 경우\n       : 30불 청산하여 노출량 70불로 축소\n\n3. 노출캡의 x.x%는 상관성이 높은 섹터내 모든 거래종목의 동일방향 총 노출량을 캡 x.x% 이내로 제한 검토를 의미\nex) 운용자금이 1만불이고 노출캡이 1.5%일 경우\n      : 동일섹터 단일방향 노출캡 150불 제한",
-  "sv_phase_note_updated": "1796973142539",
+  "sv_phase_note_updated": "1797223768807",
   "weekly_picks": {
     "title": "11월 23일 추천 포지션",
     "strategies": [
@@ -3994,10 +4002,10 @@
         "daysLeft": 60
       }
     ],
-    "updated_at": "2026-12-11T07:50:34.879759Z"
+    "updated_at": "2026-12-14T05:02:40.219554Z"
   },
   "option_holdings": {
-    "updated": "2026-12-11T07:23:45.528Z",
+    "updated": "2026-12-14T04:57:34.634Z",
     "exchange_rate": 1341.38,
     "margin_won": 0,
     "deposit_won": 50000000,
@@ -4015,9 +4023,9 @@
         "side": "매도",
         "contracts": 3,
         "avg": 0.0005,
-        "cur": 0.0006,
-        "opt_mv": -180,
-        "pnl": -30,
+        "cur": 0.00045,
+        "opt_mv": -135,
+        "pnl": 15,
         "closable": 3
       },
       {
@@ -4049,9 +4057,9 @@
         "side": "매도",
         "contracts": 1,
         "avg": 0.28,
-        "cur": 0.09,
-        "opt_mv": -90,
-        "pnl": 190,
+        "cur": 0.17,
+        "opt_mv": -170,
+        "pnl": 110,
         "closable": 1
       },
       {
@@ -4066,9 +4074,9 @@
         "side": "매도",
         "contracts": 1,
         "avg": 0.2,
-        "cur": 0.03,
-        "opt_mv": -30,
-        "pnl": 170,
+        "cur": 0.02,
+        "opt_mv": -20,
+        "pnl": 180,
         "closable": 1
       },
       {
@@ -4083,9 +4091,9 @@
         "side": "매도",
         "contracts": 1,
         "avg": 0.13,
-        "cur": 0.06,
-        "opt_mv": -60,
-        "pnl": 70,
+        "cur": 0.1,
+        "opt_mv": -100,
+        "pnl": 30,
         "closable": 1
       },
       {
@@ -4100,9 +4108,9 @@
         "side": "매도",
         "contracts": 1,
         "avg": 2.95,
-        "cur": 0.1,
-        "opt_mv": -5,
-        "pnl": 142.5,
+        "cur": 0.05,
+        "opt_mv": -2.5,
+        "pnl": 145,
         "closable": 1
       },
       {
@@ -4151,9 +4159,9 @@
         "side": "매도",
         "contracts": 1,
         "avg": 1.3,
-        "cur": 0.7,
-        "opt_mv": -70,
-        "pnl": 60,
+        "cur": 0.5,
+        "opt_mv": -50,
+        "pnl": 80,
         "closable": 1
       },
       {
@@ -4168,9 +4176,9 @@
         "side": "매도",
         "contracts": 1,
         "avg": 1.9,
-        "cur": 0.4,
-        "opt_mv": -40,
-        "pnl": 150,
+        "cur": 0.3,
+        "opt_mv": -30,
+        "pnl": 160,
         "closable": 1
       },
       {
@@ -4185,9 +4193,9 @@
         "side": "매도",
         "contracts": 1,
         "avg": 1.9,
-        "cur": 1.2,
-        "opt_mv": -120,
-        "pnl": 70,
+        "cur": 1,
+        "opt_mv": -100,
+        "pnl": 90,
         "closable": 1
       },
       {
@@ -4202,9 +4210,9 @@
         "side": "매도",
         "contracts": 1,
         "avg": 0.019,
-        "cur": 0.008,
-        "opt_mv": -80,
-        "pnl": 110,
+        "cur": 0.005,
+        "opt_mv": -50,
+        "pnl": 140,
         "closable": 1
       },
       {
@@ -4219,9 +4227,9 @@
         "side": "매도",
         "contracts": 1,
         "avg": 0.016,
-        "cur": 0.002,
-        "opt_mv": -20,
-        "pnl": 140,
+        "cur": 0.001,
+        "opt_mv": -10,
+        "pnl": 150,
         "closable": 1
       },
       {
