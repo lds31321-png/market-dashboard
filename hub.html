@@ -22,8 +22,22 @@ html.jk1-intro-pre body > *:not(#jk-intro){ visibility:hidden !important; }
 }catch(e){} })();
 </script>
 <script>
-/* [2026-06-11] 로컬(localhost) 검수 시 대시보드 링크를 루트 작업본으로 전환 (라이브는 volatility/ 하위폴더 유지) */
-!function(){var h=location.hostname;if(h!=='localhost'&&h!=='127.0.0.1')return;function fx(){var as=document.querySelectorAll('a[href]');for(var i=0;i<as.length;i++){var a=as[i],u=a.getAttribute('href')||'';if(u.indexOf('volatility/volatility_dashboard_v3.html')>=0)a.setAttribute('href','volatility_dashboard_v3.html');}}document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fx):fx();}();
+(function () {
+  const { hostname, port } = location;
+  // 8782 미리보기는 홈의 유료 화면 링크를 그대로 사용합니다.
+  if (port === '8782' || (hostname !== 'localhost' && hostname !== '127.0.0.1')) return;
+
+  function linkToWorkingCopy() {
+    const links = document.querySelectorAll('a[href*="volatility/volatility_dashboard_v3.html"]');
+    for (const link of links) link.setAttribute('href', 'volatility_dashboard_v3.html');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', linkToWorkingCopy, { once: true });
+  } else {
+    linkToWorkingCopy();
+  }
+})();
 </script>
 <title>직트 트레이딩 룸</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -2045,6 +2059,50 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.ge
 <a class="jk-tg-fab" href="https://t.me/+wTv0OvUE4843MmE1" target="_blank" rel="noopener" aria-label="직트 텔레그램 채널 열기 (새 창)">
   <span class="jk-tg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#fff"/><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span>텔레그램
 </a>
+<!-- [2026-12-15 직트 「영상 집계」] 종합 옵션 대시보드 방문, 텔레그램 클릭, 라이브 클래스 결제 클릭을 집계 서버에 센다. 되돌리려면 jk-track-2026-12-15 블록을 지운다 -->
+<script id="jk-track-2026-12-15">
+(function(){
+  try{
+    var API='https://jikt-stats-api.eotjd3133.workers.dev/track';
+    var TAG=/^(pool|key1|key2)-[0-9A-Za-z]{1,12}(-[0-9A-Za-z]{1,12}){0,2}$/;
+    var FROM='jikt_track_from', SEEN='jikt_track_seen';
+    /* 보내는 것은 꼬리표와 종류 둘뿐이다. 로그인 정보, 쿠키, 기기 정보, 답안은 보내지 않는다. */
+    function send(ev,from){
+      try{
+        var body=JSON.stringify({from:from,ev:ev});
+        if(navigator.sendBeacon){ navigator.sendBeacon(API,new Blob([body],{type:'text/plain'})); }
+        else{ fetch(API,{method:'POST',body:body,keepalive:true,headers:{'Content-Type':'text/plain'}}); }
+      }catch(e){}
+    }
+    function get(k){ try{ return sessionStorage.getItem(k)||''; }catch(e){ return ''; } }
+    function set(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
+    var q=''; try{ q=new URLSearchParams(location.search).get('from')||''; }catch(e){}
+    var fromUrl=(TAG.test(q)||q==='profile')?q:'';
+    if(fromUrl) set(FROM,fromUrl);
+    var cur=fromUrl||get(FROM)||'direct';
+    /* 같은 탭에서 다시 불러오거나 돌아와도 방문은 한 번만 센다. 다른 꼬리표로 다시 열면 새 방문이다 */
+    if(get(SEEN)!==cur){ set(SEEN,cur); send('visit',cur); }
+    var TG=/^https?:\/\/(t\.me|telegram\.me)\//i, LK=/^https?:\/\/([a-z0-9-]+\.)*liveklass\.com\//i;
+    function hit(e){
+      try{
+        var t=e.target; if(!t||!t.closest) return;
+        var a=t.closest('a[href]');
+        /* 카드 빈 곳을 눌러도 안쪽 링크로 가는 화면이 있어 같은 링크를 찾아 센다 */
+        if(!a&&t.closest('#jk1')&&!t.closest('button')){
+          var c=t.closest('.jk1-ent'); if(c) a=c.querySelector('.jk1-go');
+          else{ var p=t.closest('.jk1-pd'); if(p) a=p.querySelector('a'); }
+        }
+        if(!a) return;
+        var h=a.href||'';
+        if(TG.test(h)) send('tg_click',cur);
+        else if(LK.test(h)) send('pay_click',cur);
+      }catch(x){}
+    }
+    document.addEventListener('click',hit,true);
+    document.addEventListener('auxclick',hit,true);
+  }catch(e){}
+})();
+</script>
 </body>
 <style id="jk1-side-css-2026-11-14">
 /* 왼쪽 메뉴를 조금 크게 (넓은 화면만) */
