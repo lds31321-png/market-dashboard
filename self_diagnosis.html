@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>투자 자가 진단</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<!-- [2026-12-16 직트 「투자 자가 진단 별도 대시보드」] 종합 옵션 대시보드 「매매 기준 정립」 탭의 투자 심리 자가 진단(volatility_dashboard_v3.html, JK PSYCH CHECK)을 이름에서 심리만 빼고 별도 페이지로 옮긴 것. 질문 21개, 점수 계산, 실행 계획은 원본 그대로다. -->
+<style>
+:root{--t1:#111111;--t2:#5B5B5B;--t3:#9C9C9C;--card:#FFFFFF;--card2:#F8F8F8;--b1:#E4E4E4;--b2:#D6D6D6;--bg:#F3F3F3;--ok:#3E8E5E;--warn:#B7791F;--red:#E65C66}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--t1);font:14px/1.6 Pretendard,'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h3{font-size:16px;font-weight:600}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 72px}
+.pg-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.pg-head h1{font-size:34px;font-weight:300;letter-spacing:-.04em;line-height:1.2}
+.badge{font-size:13px;color:var(--t2);font-weight:400}
+.panel{background:var(--card);border:1px solid var(--b1);border-radius:14px;padding:24px 28px}
+.notice{font-size:12px;color:var(--t2);margin:12px 0;max-width:760px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--t2)}
+input,button{font:inherit;color:var(--t1)}
+input{border:1px solid var(--b2);border-radius:8px;background:var(--card);width:100%;padding:10px 12px;min-width:0}
+button{border:1px solid var(--b2);border-radius:8px;padding:10px 16px;background:var(--card);cursor:pointer}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--t1);outline-offset:3px}
+.small{font-size:12px;color:var(--t2)}
+.hint{padding:12px 16px;background:var(--card2);border-radius:8px;margin:12px 0;color:var(--t2);font-size:13px}
+.ps-book{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:center;max-width:860px;margin:0 0 20px;padding:18px 20px;background:var(--card2);border-radius:12px}.ps-cover{width:96px;height:140px;border-radius:4px;overflow:hidden;background:var(--b1);box-shadow:0 2px 8px rgba(0,0,0,.18)}.ps-cover img{width:100%;height:100%;object-fit:cover;display:block}.ps-kick{font-size:12px;color:var(--t2)}.ps-title{display:block;margin-top:4px;font-size:19px;font-weight:600;letter-spacing:-.03em;color:var(--t1)}.ps-by{margin-top:4px;font-size:13px;color:var(--t2)}.ps-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ps-chips span{font-size:12px;color:var(--t1);background:var(--card);border:1px solid var(--b1);border-radius:999px;padding:5px 11px}.ps-chips b{font-weight:600}.ps-lead{font-size:14px;line-height:1.7;color:var(--t1);max-width:860px}.ps-top{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:16px}.ps-top .field{width:180px}.ps-days{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}.ps-days button{padding:6px 12px;font-size:12px}.ps-days button[aria-pressed=true]{background:var(--t1);color:var(--card);border-color:var(--t1)}.ps-group{margin-top:28px}.ps-group h3 small{font-size:12px;font-weight:400;color:var(--t2);margin-left:6px}.ps-item{display:grid;grid-template-columns:minmax(0,520px) auto;gap:24px;align-items:center;justify-content:start;border-bottom:1px solid var(--b1);padding:12px 0}.ps-q{font-size:14px;line-height:1.55;color:var(--t1);min-width:0}.ps-basis{display:block;margin-top:4px;font-size:12px;color:var(--t2)}.ps-opts{display:grid;grid-template-columns:repeat(4,76px);gap:6px;flex:0 0 auto}.ps-opts button{padding:7px 0;font-size:12px;color:var(--t2)}.ps-opts button[aria-pressed=true]{background:var(--t1);color:var(--card);border-color:var(--t1)}.ps-res{margin-top:32px;padding-top:24px;border-top:1px solid var(--b1)}.ps-head{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:16px}.ps-donut{position:relative;width:148px;height:148px;flex:0 0 148px}.ps-donut svg{display:block}.ps-donut b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:34px;font-weight:500;letter-spacing:-.04em;color:var(--t1)}.ps-donut b small{display:block;font-size:12px;font-weight:400;color:var(--t2);letter-spacing:0}.ps-state{flex:1;min-width:220px}.ps-state p{margin-top:8px;font-size:14px;line-height:1.6;color:var(--t1)}.ps-tag{display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:600;color:var(--t1)}.ps-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:0 0 10px}.ps-cmp{margin-top:8px;font-size:14px;color:var(--t1)}.ps-bars{margin-top:24px;display:grid;gap:12px;max-width:860px}.ps-bar{display:grid;grid-template-columns:96px 1fr 104px;gap:12px;align-items:center;font-size:13px;color:var(--t1)}.ps-track{height:10px;background:var(--card2);border-radius:5px;overflow:hidden}.ps-fill{height:100%;background:var(--t2);border-radius:0 4px 4px 0}.ps-bar span:last-child{text-align:right;color:var(--t2)}.ps-bar em{font-style:normal;color:var(--t3);margin-left:4px}.ps-plan{margin-top:24px;max-width:860px;padding:20px 22px;background:var(--card2);border-radius:12px}.ps-plan .ps-kick{display:block}.ps-area{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:22px;font-weight:600;letter-spacing:-.03em;color:var(--t1)}.ps-area small{font-size:15px;font-weight:500;color:var(--t2)}.ps-why{margin-top:6px;font-size:14px;color:var(--t1)}.ps-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}.ps-steps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start}.ps-num{display:grid;place-items:center;width:26px;height:26px;border-radius:6px;background:var(--t1);color:var(--card);font-size:13px;font-weight:600}.ps-steps b{display:block;font-size:14px;font-weight:600;line-height:1.55;color:var(--t1)}.ps-steps span.ps-mine{display:block;margin-top:2px;font-size:12px;color:var(--t2)}.ps-hist{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ps-hist span{font-size:12px;color:var(--t2);border:1px solid var(--b1);border-radius:8px;padding:6px 10px}.ps-sub{margin-top:24px}
+/* 텔레그램 안내: 진단 결과 제목 바로 아래 문구(제목과 같은 크기, 연한 붉은색)와 단추, 결과 맨 아래 같은 단추 */
+.ps-cta{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:12px}
+.ps-cta-line{font-size:16px;font-weight:600;line-height:1.5;color:var(--red);flex:0 1 auto;min-width:0}
+.ps-cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;height:44px;padding:0 20px;border-radius:8px;background:var(--t1);color:var(--card);font-size:15px;font-weight:600;text-decoration:none;line-height:1;white-space:nowrap;animation:ps-pulse 2s ease-in-out infinite}
+.ps-cta-btn span.t{display:block;line-height:1;padding-top:1px}
+.ps-cta-btn svg{display:block;flex:0 0 auto}
+.ps-cta-btn:hover{background:#333333}
+/* 다음에 누를 곳 펄스: 검정 테두리가 숨 쉬듯 커졌다 작아진다(공용 디자인 기준 2-1-1의 3번) */
+@keyframes ps-pulse{0%,100%{box-shadow:0 0 0 0 rgba(17,17,17,0)}50%{box-shadow:0 0 0 4px rgba(17,17,17,.22)}}
+@media(prefers-reduced-motion:reduce){.ps-cta-btn{animation:none}}
+.ps-cta-end{margin-top:28px;padding-top:20px;border-top:1px solid var(--b1)}
+@media(max-width:700px){.wrap{padding:20px 14px 56px}.pg-head h1{font-size:28px}.panel{padding:16px}.ps-book{grid-template-columns:72px minmax(0,1fr);gap:14px;padding:14px}.ps-cover{width:72px;height:105px}.ps-title{font-size:17px}.ps-top .field{width:100%}.ps-item{grid-template-columns:1fr;gap:10px}.ps-opts{grid-template-columns:repeat(4,minmax(0,1fr))}.ps-bar{grid-template-columns:76px 1fr 88px;gap:8px}.ps-head{gap:16px}.ps-plan{padding:16px}.ps-area{font-size:19px}.ps-cta{flex-wrap:nowrap;gap:12px}.ps-cta-line{flex:1 1 0}.ps-cta-btn{padding:0 14px;font-size:14px;gap:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pg-head"><h1>투자 자가 진단</h1><span id="psych-day" class="badge"></span></div>
+  <section class="panel" id="psych-section">
+    <div class="ps-book"><div class="ps-cover"><img src="https://image.aladin.co.kr/product/324/74/cover200/8960861642_1.jpg" alt="『투자, 심리학에서 길을 찾다』 표지" loading="lazy" referrerpolicy="no-referrer"></div><div><span class="ps-kick">이 진단의 참고 도서</span><strong class="ps-title">『투자, 심리학에서 길을 찾다』</strong><p class="ps-by">마크 더글러스 지음, 매매 심리 분야를 개척한 미국 트레이더</p><div class="ps-chips"><span><b>출간 25년</b>, 지금도 미국 베스트셀러</span><span>국내 번역 <b>2009년, 2021년</b> 두 차례</span><span>전작도 업계 <b>고전</b>으로 꼽힘</span></div></div></div>
+    <p class="ps-lead">최근 매매 10번을 기준으로 각 행동을 얼마나 자주 했는지 고르세요. 21문항에 모두 답하면 현재 투자 상태와 영역별 점수, 실행 계획이 하단에 출력됩니다.</p>
+    <p class="notice">이 브라우저에만 저장됩니다. 브라우저 기록을 지우거나 다른 기기, 다른 브라우저에서 열면 답한 내용이 보이지 않습니다.</p>
+    <div class="ps-top"><label class="field">진단 날짜<input id="psych-date" type="date"></label><button id="psych-today" type="button">오늘로</button></div>
+    <div id="psych-days" class="ps-days" role="group" aria-label="저장된 진단 날짜"></div>
+    <p id="psych-msg" class="hint" role="status" hidden></p>
+    <div id="psych-list"></div>
+    <div id="psych-result" class="ps-res" role="status"></div>
+  </section>
+</div>
+
+<!-- 집계: 이 페이지를 연 방문, 진단 시작, 텔레그램 단추 클릭을 집계 서버에 센다. 보내는 것은 꼬리표와 종류 둘뿐이며 답안, 점수, 로그인 정보, 기기 정보는 보내지 않는다. 되돌리려면 jk-track-selfdiag 블록을 지운다 -->
+<script id="jk-track-selfdiag">
+(function(){
+  try{
+    var API='https://jikt-stats-api.eotjd3133.workers.dev/track';
+    var TAG=/^(pool|key1|key2)-[0-9A-Za-z]{1,12}(-[0-9A-Za-z]{1,12}){0,2}$/;
+    var FROM='jikt_track_from', SEEN='jikt_track_seen';
+    function send(ev,from){
+      try{
+        var body=JSON.stringify({from:from,ev:ev});
+        if(navigator.sendBeacon){ navigator.sendBeacon(API,new Blob([body],{type:'text/plain'})); }
+        else{ fetch(API,{method:'POST',body:body,keepalive:true,headers:{'Content-Type':'text/plain'}}); }
+      }catch(e){}
+    }
+    function get(k){ try{ return sessionStorage.getItem(k)||''; }catch(e){ return ''; } }
+    function set(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
+    var q=''; try{ q=new URLSearchParams(location.search).get('from')||''; }catch(e){}
+    var fromUrl=(TAG.test(q)||q==='profile')?q:'';
+    if(fromUrl) set(FROM,fromUrl);
+    var cur=fromUrl||get(FROM)||'direct';
+    /* 같은 탭에서 다시 불러와도 방문은 한 번만 센다 */
+    if(get(SEEN)!==cur){ set(SEEN,cur); send('visit',cur); }
+    /* 첫 답을 고른 순간 진단 시작을 한 번만 센다(같은 탭, 같은 꼬리표) */
+    window.jkTrackDiagStart=function(){ var k='jikt_track_diag_'+cur; if(get(k)) return; set(k,'1'); send('diag_start',cur); };
+    var TG=/^https?:\/\/(t\.me|telegram\.me)\//i;
+    document.addEventListener('click',function(e){
+      try{
+        var t=e.target; if(!t||!t.closest) return;
+        var a=t.closest('a[href]'); if(!a) return;
+        if(TG.test(a.href||'')) send('tg_click',cur);
+      }catch(x){}
+    },true);
+  }catch(e){}
+})();
+</script>
+
+<script>
+/* 투자 자가 진단: volatility_dashboard_v3.html 의 JK PSYCH CHECK 를 별도 페이지용으로 옮김(질문, 점수 계산, 실행 계획 그대로) */
+(function(){
+'use strict';
+var TELEGRAM='https://t.me/+wTv0OvUE4843MmE1';
+var CTA_LINE='매매 기준을 보완할 수 있는 영상과 정보를 무료로 공유해 드립니다';
+var CTA_BTN='투자 기준 개선하기';
+const KEY='jikt_self_diag_v1';
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// 답: 0 거의 매번, 1 자주, 2 가끔, 3 거의 없음
+const CHOICES=['거의 매번','자주','가끔','거의 없음'];
+const AREAS=[
+ {key:'p',label:'확률적 사고',why:'방향 예측에 기대어 진입하는 매매가 많습니다.'},
+ {key:'r',label:'위험 관리',why:'손절가와 1회 진입 한도 관리가 약합니다.'},
+ {key:'x',label:'원칙 실행',why:'진입 기준과 실제 진입이 맞지 않는 매매가 많습니다.'},
+ {key:'e',label:'감정 통제',why:'손절이나 연속 손익 뒤 진입 규모와 진입 기준이 바뀝니다.'},
+ {key:'a',label:'매매 책임',why:'남의 의견에 기댄 매매가 있고 매매일지 기록이 부족합니다.'}
+];
+// good: true면 「거의 매번」이 3점, false면 「거의 없음」이 3점
+const ITEMS=[
+ ['p1','p',false,'진입 전 「이번엔 무조건 간다」며 방향을 확신했다','진입 근거는 방향 전망 대신 내 진입 기준 항목으로 기록하기를 권합니다.'],
+ ['p2','p',false,'진입 후 내 포지션에 유리한 뉴스와 시황만 찾아봤다','진입 후에는 포지션에 맞는 뉴스 대신 손절가와 익절 기준만 확인하기를 권합니다.'],
+ ['p3','p',false,'예상과 반대로 움직이면 시장이 비정상이라고 판단했다','예상과 반대로 움직이면 손절가 도달 여부부터 확인하기를 권합니다.'],
+ ['p4','p',true,'손절 후에도 진입 기준을 바꾸지 않았다','진입 기준 수정은 손절 직후가 아니라 매매일지 기록을 모아 검토할 때 하기를 권합니다.'],
+ ['r1','r',true,'주문 전 손절가를 정했다','주문 전 손절가부터 정하기를 권합니다.'],
+ ['r2','r',true,'진입 전 최대 손실이 1회 진입 한도 안인지 계산했다','주문 전 최대 손실 금액을 계산하고, 1회 진입 한도를 넘으면 계약 수를 줄이기를 권합니다.'],
+ ['r3','r',false,'손절가 도달 후 손절을 미루거나 손절가를 뒤로 옮겼다','손절가에 도달하면 바로 청산하고, 진입 후에는 손절가를 옮기지 않기를 권합니다.'],
+ ['r4','r',false,'손실 중인 포지션에 추가 진입했다 (물타기)','손실 중인 포지션은 추가 진입 대신 정해 둔 손절가로 관리하기를 권합니다.'],
+ ['r5','r',false,'생활비나 대출금으로 매매했다','매매는 잃어도 생활에 지장이 없는 여유 자금으로만 하기를 권합니다.'],
+ ['x1','x',true,'진입 기준에 맞는 자리에서만 진입했다','진입 기준 표에 맞는 항목이 있을 때만 진입하기를 권합니다.'],
+ ['x2','x',false,'진입 기준에 맞는 자리에서 망설이다 진입을 놓쳤다','진입 기준에 맞으면 정해 둔 규모로 바로 진입하기를 권합니다.'],
+ ['x3','x',false,'이미 움직인 가격을 뒤늦게 따라 진입했다 (추격 진입)','진입 시점을 놓친 자리는 따라가지 말고 다음 자리를 기다리기를 권합니다.'],
+ ['x4','x',true,'정해 둔 익절 기준에서 청산했다','진입 전 익절 기준을 정하고, 기준에 도달하면 청산하기를 권합니다.'],
+ ['e1','e',false,'손절 직후 만회하려고 계획에 없던 진입을 했다 (복수매매)','손절 직후에는 신규 진입을 보류하고 매매일지부터 기록하기를 권합니다.'],
+ ['e2','e',false,'연속 수익 후 1회 진입 규모를 늘렸다','연속 수익 후에도 1회 진입 규모는 기본 세팅대로 유지하기를 권합니다.'],
+ ['e3','e',false,'연속 손실 후 진입 기준에 맞는 자리도 피했다','연속 손실 후에도 진입 기준에 맞는 자리는 정해 둔 규모로 진입하기를 권합니다.'],
+ ['e4','e',false,'수익이 난 뒤 진입 기준을 느슨하게 적용했다','수익 여부와 관계없이 진입 기준을 매번 같게 적용하기를 권합니다.'],
+ ['a1','a',false,'리딩방이나 시황 영상을 보고 진입이나 청산을 결정했다','진입과 청산은 내 진입 기준과 손절가로 결정하기를 권합니다.'],
+ ['a2','a',false,'포지션 보유 중 남에게 대응 방법을 물었다','대응을 남에게 묻고 싶을 때는 포지션을 정리하고 모의 거래로 원칙을 다시 점검하기를 권합니다.'],
+ ['a3','a',false,'손실의 원인을 시장이나 남에게 돌렸다','손실이 나면 매매일지에 지키지 못한 원칙을 기록하기를 권합니다.'],
+ ['a4','a',true,'매매 후 매매일지에 진입 근거와 결과를 기록했다','매매가 끝날 때마다 진입 근거, 결과, 지킨 원칙을 매매일지에 기록하기를 권합니다.']
+].map(a=>({id:a[0],area:a[1],good:a[2],text:a[3],plan:a[4],basis:''}));
+const IDS=new Set(ITEMS.map(x=>x.id));
+const STATES=[
+ {min:75,label:'안정',color:'var(--ok,#3E8E5E)',text:'원칙대로 매매하고 있습니다. 현재 기준 유지를 권합니다.'},
+ {min:50,label:'주의',color:'var(--warn,#B7791F)',text:'원칙을 어기는 매매가 일부 있습니다. 개선 필요 영역부터 점검하기를 권합니다.'},
+ {min:0,label:'위험',color:'#C0504D',text:'손절과 진입 기준을 지키지 못한 매매가 많습니다. 실전 비중을 줄이고 모의 거래로 원칙을 다시 점검하기를 권합니다.'}
+];
+const stateOf=s=>STATES.find(t=>s>=t.min);
+const pointOf=(it,ans)=>it.good?3-ans:ans;
+function score(ans){
+ const areas=AREAS.map(a=>{const its=ITEMS.filter(x=>x.area===a.key);const done=its.filter(x=>ans[x.id]!==undefined);const pts=done.reduce((n,x)=>n+pointOf(x,ans[x.id]),0);return {...a,done:done.length,total:its.length,score:done.length===its.length?Math.round(pts/(its.length*3)*100):null};});
+ const complete=areas.every(a=>a.score!==null);
+ return {areas,complete,answered:ITEMS.filter(x=>ans[x.id]!==undefined).length,total:complete?Math.round(areas.reduce((n,a)=>n+a.score,0)/areas.length):null};
+}
+// 개선 필요 영역: 점수가 가장 낮은 영역(같으면 앞 영역). 75점 이상이면 없음.
+// 실행 계획: 그 영역에서 1점 이하 문항, 없으면 가장 낮은 점수의 문항. 점수 낮은 순, 같으면 문항 순서, 최대 3개.
+function planOf(ans,sc){
+ const low=sc.areas.slice().sort((a,b)=>a.score-b.score)[0];
+ if(low.score>=75)return {low,items:[]};
+ const its=ITEMS.filter(x=>x.area===low.key).map(x=>({...x,pt:pointOf(x,ans[x.id])})).sort((a,b)=>a.pt-b.pt);
+ let pick=its.filter(x=>x.pt<=1);if(!pick.length)pick=its.filter(x=>x.pt===its[0].pt);
+ return {low,items:pick.slice(0,3)};
+}
+const isDate=s=>{if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+'T00:00:00Z');return !isNaN(d)&&d.toISOString().slice(0,10)===s;};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+let days={},readError='',writeError='',storageOff=false,day=today();
+function load(){
+ let raw=null;try{raw=localStorage.getItem(KEY);}catch(e){storageOff=true;readError='이 브라우저에서 저장 공간을 열 수 없어 답이 저장되지 않습니다.';return;}
+ if(raw===null)return;
+ try{
+  const v=JSON.parse(raw);
+  if(!v||typeof v!=='object'||Array.isArray(v)||v.version!==1||!v.days||typeof v.days!=='object'||Array.isArray(v.days))throw Error('형식');
+  const out={};
+  for(const [d,rec] of Object.entries(v.days)){
+   if(!isDate(d)||!rec||typeof rec!=='object'||Array.isArray(rec))throw Error('형식');
+   const a={};for(const [id,n] of Object.entries(rec))if(IDS.has(id)&&Number.isInteger(n)&&n>=0&&n<=3)a[id]=n;
+   if(Object.keys(a).length)out[d]=a;
+  }
+  days=out;
+ }catch(e){
+  // 보관 결과: had 첫 보관본이 이미 있음, new 이번 원문을 새로 보관, fail 보관본이 없는데 읽기나 쓰기에 실패
+  let kept='fail';try{if(localStorage.getItem(KEY+'_unreadable')!==null)kept='had';else{localStorage.setItem(KEY+'_unreadable',raw);kept='new';}}catch(_e){kept='fail';}
+  readError={new:'저장된 진단 기록을 읽지 못했습니다. 읽지 못한 기록은 따로 보관했고, 새로 답하면 새 기록으로 저장됩니다.',had:'저장된 진단 기록을 읽지 못했습니다. 처음 읽지 못한 기록이 이미 보관되어 있어 이번 기록은 보관하지 않았습니다. 새로 답하면 새 기록으로 저장됩니다.',fail:'저장된 진단 기록을 읽지 못했고, 브라우저 저장 공간 문제로 따로 보관하지도 못했습니다. 새로 답하면 읽지 못한 기록 자리에 새 기록이 저장됩니다.'}[kept];
+ }
+}
+function save(){
+ writeError='';const clean={};
+ Object.keys(days).sort().forEach(d=>{const a={};ITEMS.forEach(x=>{if(days[d][x.id]!==undefined)a[x.id]=days[d][x.id];});if(Object.keys(a).length)clean[d]=a;});
+ if(storageOff){days=clean;return;}
+ try{localStorage.setItem(KEY,JSON.stringify({version:1,days:clean}));}catch(e){writeError='저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.';}
+ days=clean;
+}
+const $=id=>document.getElementById(id);
+const fmtDay=d=>d.slice(0,4)+'년 '+(+d.slice(5,7))+'월 '+(+d.slice(8,10))+'일';
+const short=d=>(+d.slice(5,7))+'월 '+(+d.slice(8,10))+'일';
+const diff=n=>(n>0?'+':n===0?'±':'')+n+'점';
+const ctaBtn='<a class="ps-cta-btn" href="'+TELEGRAM+'" target="_blank" rel="noopener noreferrer"><span class="t">'+CTA_BTN+'</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
+function donut(s,st){const r=62,c=2*Math.PI*r,len=c*s/100;return '<svg width="148" height="148" viewBox="0 0 148 148" aria-hidden="true"><circle cx="74" cy="74" r="'+r+'" fill="none" stroke="var(--card2)" stroke-width="12"/><circle cx="74" cy="74" r="'+r+'" fill="none" stroke="'+st.color+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+len.toFixed(2)+' '+c.toFixed(2)+'" transform="rotate(-90 74 74)"/></svg>';}
+function drawDays(){
+ const list=Object.keys(days).sort().reverse().slice(0,10);
+ $('psych-days').innerHTML=list.length?'<span class="small">저장된 진단</span>'+list.map(d=>'<button type="button" data-day="'+d+'" aria-pressed="'+(d===day)+'">'+short(d)+'</button>').join(''):'<span class="small">저장된 진단이 없습니다.</span>';
+ $('psych-days').querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>setDay(b.dataset.day)));
+}
+function drawMsg(){const m=writeError||readError;$('psych-msg').hidden=!m;$('psych-msg').textContent=m;}
+function drawResult(){
+ const ans=days[day]||{},sc=score(ans);
+ $('psych-day').textContent=fmtDay(day)+(sc.complete?' 진단 '+sc.total+'점':' 진단');
+ if(!sc.complete){$('psych-result').innerHTML='<h3>진단 결과</h3><p class="hint">'+ITEMS.length+'문항 중 '+sc.answered+'문항 답변 완료. 모두 답하면 결과가 출력됩니다.</p>';return;}
+ const st=stateOf(sc.total),pl=planOf(ans,sc),lowSt=stateOf(pl.low.score);
+ const all=Object.keys(days).sort().map(d=>[d,score(days[d])]).filter(x=>x[1].complete),hist=all.slice(-6);
+ const first=all.length&&all[0][0]<day?all[0]:null;
+ const plan=pl.items.length
+  ?'<div class="ps-plan"><span class="ps-kick">개선 필요 영역</span><div class="ps-area"><i class="ps-dot" style="background:'+lowSt.color+'"></i>'+esc(pl.low.label)+' <small>'+pl.low.score+'점</small></div><p class="ps-why">'+esc(pl.low.why)+'</p><h3 style="margin-top:18px">실행 계획</h3><ol class="ps-steps">'+pl.items.map((x,i)=>'<li><span class="ps-num">'+(i+1)+'</span><div><b>'+esc(x.plan)+'</b><span class="ps-mine">내 답: '+esc(x.text)+', '+CHOICES[ans[x.id]]+'</span></div></li>').join('')+'</ol></div>'
+  :'<div class="ps-plan"><span class="ps-kick">개선 필요 영역</span><div class="ps-area"><i class="ps-dot" style="background:'+lowSt.color+'"></i>없음</div><p class="ps-why">다섯 영역 모두 75점 이상입니다. 현재 원칙 유지를 권합니다.</p></div>';
+ $('psych-result').innerHTML='<h3>진단 결과</h3>'
+  +'<div class="ps-cta"><p class="ps-cta-line">'+esc(CTA_LINE)+'</p>'+ctaBtn+'</div>'
+  +'<div class="ps-head"><div class="ps-donut">'+donut(sc.total,st)+'<b>'+sc.total+'<small>100점 만점</small></b></div><div class="ps-state"><span class="ps-tag"><i class="ps-dot" style="background:'+st.color+'"></i>'+st.label+'</span><p>'+esc(st.text)+'</p>'+(first?'<p class="ps-cmp">처음 진단('+short(first[0])+') '+first[1].total+'점 대비 '+diff(sc.total-first[1].total)+'</p>':'')+'<p class="small">75점 이상 안정, 50점 이상 주의, 50점 미만 위험</p></div></div>'
+  +'<div class="ps-bars">'+sc.areas.map((a,i)=>'<div class="ps-bar" title="'+esc(a.label)+' '+a.score+'점'+(first?', 처음 '+first[1].areas[i].score+'점':'')+'"><span>'+esc(a.label)+'</span><div class="ps-track"><div class="ps-fill" style="width:'+a.score+'%"></div></div><span>'+a.score+'점'+(first?'<em>'+diff(a.score-first[1].areas[i].score)+'</em>':'')+'</span></div>').join('')+'</div>'
+  +plan
+  +(hist.length>1?'<div class="ps-sub"><h3>지난 진단 점수</h3><div class="ps-hist">'+hist.map(([d,s])=>'<span>'+short(d)+' '+s.total+'점 '+stateOf(s.total).label+'</span>').join('')+'</div></div>':'')
+  +'<p class="small" style="margin-top:20px">본인 답변 기준 점수입니다. 매매일지의 실제 기록과 함께 보면 더 정확합니다.</p>'
+  +'<div class="ps-cta ps-cta-end"><p class="ps-cta-line">'+esc(CTA_LINE)+'</p>'+ctaBtn+'</div>';
+}
+function draw(){
+ const ans=days[day]||{};
+ $('psych-date').value=day;
+ $('psych-list').innerHTML=AREAS.map(a=>{const its=ITEMS.filter(x=>x.area===a.key);return '<div class="ps-group"><h3>'+esc(a.label)+'<small>'+its.length+'문항</small></h3>'+its.map(x=>'<div class="ps-item"><div class="ps-q">'+esc(x.text)+(x.basis?'<span class="ps-basis">'+esc(x.basis)+'</span>':'')+'</div><div class="ps-opts" role="group" aria-label="'+esc(x.text)+'">'+CHOICES.map((c,i)=>'<button type="button" data-id="'+x.id+'" data-v="'+i+'" aria-pressed="'+(ans[x.id]===i)+'">'+c+'</button>').join('')+'</div></div>').join('')+'</div>';}).join('');
+ $('psych-list').querySelectorAll('button[data-id]').forEach(b=>b.addEventListener('click',()=>{
+  const id=b.dataset.id,v=+b.dataset.v,cur={...(days[day]||{})};
+  if(cur[id]===v)delete cur[id];else cur[id]=v;
+  if(Object.keys(cur).length)days[day]=cur;else delete days[day];
+  save();
+  if(cur[id]!==undefined&&window.jkTrackDiagStart)window.jkTrackDiagStart();
+  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(cur[id]===+x.dataset.v)));
+  drawDays();drawMsg();drawResult();
+ }));
+ drawDays();drawMsg();drawResult();
+}
+function setDay(d){if(!isDate(d))return;day=d;draw();}
+$('psych-date').addEventListener('change',e=>{if(isDate(e.target.value))setDay(e.target.value);else e.target.value=day;});
+$('psych-today').addEventListener('click',()=>setDay(today()));
+load();draw();
+window.JKSelfDiag={KEY,ITEMS,AREAS,score,planOf,read:()=>JSON.parse(JSON.stringify(days))};
+})();
+</script>
+</body>
+</html>
