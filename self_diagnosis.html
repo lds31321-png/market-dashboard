@@ -81,6 +81,8 @@ input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--t1);out
     if(get(SEEN)!==cur){ set(SEEN,cur); send('visit',cur); }
     /* 첫 답을 고른 순간 진단 시작을 한 번만 센다(같은 탭, 같은 꼬리표) */
     window.jkTrackDiagStart=function(){ var k='jikt_track_diag_'+cur; if(get(k)) return; set(k,'1'); send('diag_start',cur); };
+    /* 21문항에 모두 답한 순간 진단 완료를 한 번만 센다(같은 탭, 같은 꼬리표). 저장된 답을 다시 불러온 것은 세지 않는다 */
+    window.jkTrackDiagDone=function(){ var k='jikt_track_done_'+cur; if(get(k)) return; set(k,'1'); send('diag_done',cur); };
     var TG=/^https?:\/\/(t\.me|telegram\.me)\//i;
     document.addEventListener('click',function(e){
       try{
@@ -227,6 +229,7 @@ function draw(){
   if(Object.keys(cur).length)days[day]=cur;else delete days[day];
   save();
   if(cur[id]!==undefined&&window.jkTrackDiagStart)window.jkTrackDiagStart();
+  if(cur[id]!==undefined&&score(cur).complete&&window.jkTrackDiagDone)window.jkTrackDiagDone();
   b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(cur[id]===+x.dataset.v)));
   drawDays();drawMsg();drawResult();
  }));
