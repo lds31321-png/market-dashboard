@@ -2069,6 +2069,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.ge
     /* 보내는 것은 꼬리표와 종류 둘뿐이다. 로그인 정보, 쿠키, 기기 정보, 답안은 보내지 않는다. */
     function send(ev,from){
       try{
+        if(off) return;
         var body=JSON.stringify({from:from,ev:ev});
         if(navigator.sendBeacon){ navigator.sendBeacon(API,new Blob([body],{type:'text/plain'})); }
         else{ fetch(API,{method:'POST',body:body,keepalive:true,headers:{'Content-Type':'text/plain'}}); }
@@ -2076,12 +2077,31 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.ge
     }
     function get(k){ try{ return sessionStorage.getItem(k)||''; }catch(e){ return ''; } }
     function set(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
+    /* 같은 브라우저는 하루(한국 시간) 한 번만 센다. 방문, 진단 시작, 진단 완료, 클릭 모두 같다 */
+    var LOG='jikt_track_log', OFFKEY='jikt_track_off';
+    function today(){ return new Date(Date.now()+324e5).toISOString().slice(0,10); }
+    function once(key){
+      try{
+        var d=today(), o=JSON.parse(localStorage.getItem(LOG)||'{}')||{};
+        if(o.d!==d||!o.k) o={d:d,k:{}};
+        if(o.k[key]) return false;
+        o.k[key]=1; localStorage.setItem(LOG,JSON.stringify(o)); return true;
+      }catch(e){ var k='jikt_track_t_'+key; if(get(k)) return false; set(k,'1'); return true; }
+    }
+    /* 직트님 기기는 세지 않는다. 주소 끝에 ?jikt_track=off 를 붙여 한 번 열면 그 브라우저는 끝까지 빠지고, ?jikt_track=on 으로 되돌린다 */
+    var off=false;
+    try{
+      var sw=new URLSearchParams(location.search).get('jikt_track');
+      if(sw==='off') localStorage.setItem(OFFKEY,'1');
+      else if(sw==='on') localStorage.removeItem(OFFKEY);
+      off=localStorage.getItem(OFFKEY)==='1';
+    }catch(e){}
     var q=''; try{ q=new URLSearchParams(location.search).get('from')||''; }catch(e){}
     var fromUrl=(TAG.test(q)||q==='profile')?q:'';
     if(fromUrl) set(FROM,fromUrl);
     var cur=fromUrl||get(FROM)||'direct';
-    /* 같은 탭에서 다시 불러오거나 돌아와도 방문은 한 번만 센다. 다른 꼬리표로 다시 열면 새 방문이다 */
-    if(get(SEEN)!==cur){ set(SEEN,cur); send('visit',cur); }
+    /* 같은 브라우저가 같은 꼬리표로 하루에 몇 번을 열어도 방문은 한 번만 센다. 다른 꼬리표로 열면 새 방문이다 */
+    if(once('visit:'+cur)) send('visit',cur);
     var TG=/^https?:\/\/(t\.me|telegram\.me)\//i, LK=/^https?:\/\/([a-z0-9-]+\.)*liveklass\.com\//i;
     function hit(e){
       try{
@@ -2094,8 +2114,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.ge
         }
         if(!a) return;
         var h=a.href||'';
-        if(TG.test(h)) send('tg_click',cur);
-        else if(LK.test(h)) send('pay_click',cur);
+        if(TG.test(h)){ if(once('tg_click:'+cur)) send('tg_click',cur); }
+        else if(LK.test(h)){ if(once('pay_click:'+cur)) send('pay_click',cur); }
       }catch(x){}
     }
     document.addEventListener('click',hit,true);
