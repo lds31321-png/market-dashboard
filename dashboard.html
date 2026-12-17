@@ -609,7 +609,7 @@ body{font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif!important;font
   </div>
 </div>
 
-<div id="jk2-head"><div class="jk2-top"><span>직트 포지션 공유<span id="jk2-date"></span></span><span><button class="jk2-pill" type="button" onclick="jiktOpenGuide('3AuX1_Mkyq8','직트 포지션 공유 대시보드 가이드')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.5"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg>가이드 영상</button><button class="jk2-pill" type="button" onclick="openBriefingModal()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4"/></svg>전략 브리핑</button><a class="jk2-pill k" href="https://naver.me/5nheicte" target="_blank" rel="noopener">거래 시작하기<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></span></div><h1 id="jk2-h1">포지션 현황</h1></div>
+<div id="jk2-head"><div class="jk2-top"><span>직트 포지션 공유<span id="jk2-date"></span></span><span><button class="jk2-pill" type="button" onclick="jiktOpenGuide('3AuX1_Mkyq8','직트 포지션 공유 대시보드 가이드')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.5"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg>가이드 영상</button><!-- [2026-12-17] 전략 브리핑 단추 숨김 --><a class="jk2-pill k" href="https://naver.me/5nheicte" target="_blank" rel="noopener">거래 시작하기<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></span></div><h1 id="jk2-h1">포지션 현황</h1></div>
 
 <!-- TAB 1 -->
 <div id="t1" class="page active">
@@ -618,7 +618,7 @@ body{font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif!important;font
   <div class="action-row">
     <a class="action-btn btn-orange" href="https://bramble-gardenia-301.notion.site/334df6df17a280788263f467bfbd57aa?source=copy_link" target="_blank" rel="noopener" style="display:none;">노션<span class="abtn-sub">&nbsp;(전략 자세히 보기)</span></a>
     <a class="action-btn btn-orange" href="https://naver.me/5nheicte" target="_blank" rel="noopener">거래 시작하기</a>
-    <button class="action-btn btn-orange" onclick="openBriefingModal()">전략 브리핑</button>
+    <!-- [2026-12-17] 전략 브리핑 단추 숨김 -->
   </div>
 
   <!-- 포지션 현황 KPI -->
@@ -2050,12 +2050,15 @@ function openModal(id){
               const entryPt=l.premium?(l.premium/(contracts*m)):0;
               const border=i<p.legs.length-1?'border-bottom:1px solid rgba(0,0,0,.04);':'';
               const _lv=legFinalUsd(p,l);   // [2026-11-23] 종료 포지션과 청산 다리는 다리별 실제 손익
-              const hasPnl=_lv!=null||(p.current_pnl&&p.current_pnl!==0);
+              const _on=Math.max(0,contracts-legClosedN(l));   /* [2026-12-17] 저장한 현재가로 다리별 손익 */
+              const _live=(p.status==='active'&&l.last_price_pt!=null&&_on)?(isSell?1:-1)*((Number(l.premium)||0)*_on/contracts-l.last_price_pt*_on*m):null;
+              const _lu=_live!=null?_live+legRealized(l):_lv;
+              const hasPnl=_lu!=null||(p.current_pnl&&p.current_pnl!==0);
               const sellLegs=p.legs.filter(x=>x.type.includes('sell'));
-              const legPnlKRW=_lv!=null?Math.round(_lv*(meta.exchange_rate||1500)):(hasPnl&&isSell?Math.round(p.current_pnl*(meta.exchange_rate||1500)/Math.max(sellLegs.length,1)):0);
+              const legPnlKRW=_lu!=null?Math.round(_lu*(meta.exchange_rate||1500)):(hasPnl&&isSell?Math.round(p.current_pnl*(meta.exchange_rate||1500)/Math.max(sellLegs.length,1)):0);
               const pnlColor=legPnlKRW>=0?'var(--profit)':'var(--loss)';
               const pnlSign=legPnlKRW>=0?'+':'';
-              const pnlCell=(!isSell&&_lv==null)
+              const pnlCell=(!isSell&&_lu==null)
                 ?'<span style="color:var(--t3);font-size:11px;">매수 레그</span>'
                 :hasPnl
                   ?'<span style="color:'+pnlColor+';font-weight:600;font-family:var(--mono);">'+pnlSign+legPnlKRW.toLocaleString()+'원</span>'
@@ -2068,7 +2071,8 @@ function openModal(id){
                 +'<td style="padding:11px 12px;text-align:right;font-family:var(--mono);color:var(--t2);">'+ptFmt(entryPt)+'</td>'
                 +(legExitAvg(l)!=null?'<td style="padding:11px 12px;text-align:right;font-family:var(--mono);color:var(--t2);">청산 '+ptFmt(legExitAvg(l))+'</td>'
                   :p.status==='expired'?'<td style="padding:11px 12px;text-align:right;font-family:var(--mono);color:var(--t3);font-size:12px;">만기</td>'
-                  :'<td style="padding:11px 12px;text-align:right;font-family:var(--mono);color:var(--t3);font-size:12px;">업데이트 예정</td>')
+                  :l.last_price_pt!=null?'<td style="padding:11px 12px;text-align:right;font-family:var(--mono);color:var(--t2);">'+(l.last_price_pt?ptFmt(l.last_price_pt):'0.000')+'</td>'
+:'<td style="padding:11px 12px;text-align:right;font-family:var(--mono);color:var(--t3);font-size:12px;">업데이트 예정</td>')
                 +'<td style="padding:11px 12px;text-align:right;font-family:var(--mono);color:var(--t2);">'+contracts+'계약'+(legClosedN(l)?'<span style="font-size:11px;color:var(--t3);"> (청산 '+legClosedN(l)+')</span>':'')+'</td>'
                 +'<td style="padding:11px 12px;text-align:right;">'+pnlCell+'</td>'
                 +'</tr>';
