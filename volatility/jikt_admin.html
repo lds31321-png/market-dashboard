@@ -1,49 +1,50 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="theme-light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>직트 관리자 — 옵션 대시보드</title>
+<title>직트 관리자</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Nunito','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#f7f3ed;color:#2b2424;min-height:100vh;padding:32px 24px;line-height:1.6}
-  .wrap{max-width:1280px;margin:0 auto}
-  .hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;padding-bottom:20px;border-bottom:2px solid rgba(217,102,74,.18)}
-  .hdr h1{font-size:24px;font-weight:900;color:#d9664a;letter-spacing:-.02em}
-  .hdr .who{font-size:13px;color:#7a7368}
-  .tabs{display:flex;gap:8px;margin-bottom:24px;border-bottom:1px solid rgba(0,0,0,.10);flex-wrap:wrap}
-  .tab{padding:10px 18px;border:none;background:transparent;cursor:pointer;font-size:14px;font-weight:700;color:#7a7368;border-bottom:3px solid transparent;font-family:inherit;transition:all .15s}
-  .tab.active{color:#d9664a;border-bottom-color:#d9664a}
-  .tab:hover{color:#d9664a}
-  .panel{display:none;background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,.04);border:1px solid rgba(217,102,74,.08)}
-  .panel.active{display:block}
-  .panel h2{font-size:16px;font-weight:800;color:#2b2424;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
-  .panel h2 .meta{font-size:12px;font-weight:600;color:#7a7368}
-  table{width:100%;border-collapse:collapse;font-size:13px}
-  th,td{border-bottom:1px solid rgba(0,0,0,.06);padding:12px 10px;text-align:left;vertical-align:middle}
-  th{background:rgba(217,102,74,.05);font-weight:800;color:#d9664a;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
-  tr:hover{background:rgba(217,102,74,.03)}
-  .badge{display:inline-block;padding:3px 10px;border-radius:5px;font-size:11px;font-weight:800;letter-spacing:.3px}
-  .badge-paid{background:rgba(26,122,74,.12);color:#1a7a4a}
-  .badge-trial{background:rgba(254,229,0,.20);color:#9a7d00}
-  .badge-free{background:rgba(0,0,0,.06);color:#7a7368}
-  .badge-suspended{background:rgba(200,48,48,.10);color:#c83030}
-  .badge-expired{background:rgba(217,102,74,.14);color:#c05a3a}
-  .btn{padding:6px 12px;border-radius:6px;border:none;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;margin-right:4px}
-  .btn-primary{background:#d9664a;color:#fff}
-  .btn-ghost{background:rgba(217,102,74,.10);color:#d9664a;border:1px solid rgba(217,102,74,.30)}
-  .btn-danger{background:rgba(200,48,48,.10);color:#c83030;border:1px solid rgba(200,48,48,.30)}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
-  .stat{background:#fff;border-radius:10px;padding:18px 20px;border:1px solid rgba(217,102,74,.10)}
-  .stat-label{font-size:12px;color:#7a7368;margin-bottom:4px;font-weight:700}
-  .stat-value{font-size:24px;font-weight:900;color:#d9664a;letter-spacing:-.02em}
-  .stat-sub{font-size:11px;color:#a89e95;margin-top:2px}
-  .empty{padding:40px;text-align:center;color:#a89e95;font-size:13px}
-  input,select{padding:8px 12px;border-radius:6px;border:1.5px solid rgba(217,102,74,.20);font-size:13px;font-family:inherit;outline:none}
-  input:focus,select:focus{border-color:#d9664a}
-  .login-required{max-width:480px;margin:80px auto;background:#fff;border-radius:14px;padding:40px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.08)}
-  .login-required h1{font-size:22px;color:#d9664a;font-weight:900;margin-bottom:12px}
-  .login-required p{font-size:14px;color:#7a7368;margin-bottom:20px}
+:root{--bg:#F3F3F3;--card:#fff;--soft:#F8F8F8;--line:#E4E4E4;--bd:#D6D6D6;--ink:#111;--muted:#5B5B5B;--side:#262626;--selected:#333;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);isolation:isolate;font:14px/1.55 Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.wrap{--rail:220px;padding:32px 32px 32px calc(var(--rail) + 32px);max-width:1880px;margin:auto}
+.admin-nav{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--side);color:var(--bg);border-radius:0 22px 22px 0;padding:26px 14px;z-index:2}
+.admin-brand{display:block;padding:0 12px 24px;font-size:17px;font-weight:700}
+.tabs{display:grid;gap:4px}.tab{border:0;padding:10px 12px;text-align:left;background:none;color:inherit;border-radius:9px}.tab:hover,.tab.active{background:var(--selected)}.tab.active{font-weight:700}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.hdr h1{margin:0;font-size:clamp(28px,3vw,44px);font-weight:500;letter-spacing:-.035em}
+.who{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:0 0 16px}
+.stat{padding:16px 20px;min-width:0}.stat+.stat{border-left:1px solid var(--line)}.stat-label,.stat-sub{font-size:12px;color:var(--muted)}.stat-value{font-size:clamp(20px,2vw,30px);font-weight:500}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}.panel.active{display:block}
+.panel h2{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-size:17px}.meta,.member-help{font-size:12px;color:var(--muted)}.member-help{margin-bottom:16px;line-height:1.9}
+#visits-box{margin-bottom:18px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+#visits-head,#visits-head span,#visits-detail td{color:var(--muted)!important}
+#users-table,#payments-table,#devices-table,#visits-detail{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{background:var(--soft);color:var(--muted);font-size:12px;white-space:nowrap}tr:hover td{background:var(--soft)}
+#users-table table{min-width:760px}#users-table td:nth-child(2){min-width:86px}#users-table td:first-child{min-width:128px;overflow-wrap:anywhere}#users-meta b{color:var(--ink)!important}#users-table td:last-child{min-width:240px}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.badge-paid,.badge-suspended{background:var(--side);border-color:var(--side);color:var(--card)}.badge-expired,.badge-free{color:var(--muted)}
+.btn{display:inline-block;border:1px solid var(--bd);background:var(--card);color:var(--ink);font-size:12px;font-weight:650;border-radius:7px;padding:6px 9px;margin:2px 3px 2px 0;white-space:nowrap}.btn-primary{background:var(--ink);border-color:var(--ink);color:var(--card)}.btn-ghost:hover{background:var(--soft)}.btn-danger{border-color:var(--muted)}.btn-danger:hover{background:var(--side);color:var(--card)}
+.empty:not(:has(table,.stats,.empty)){color:var(--muted);padding:12px 0}.panel .stats{margin-bottom:0}
+input,select{background:var(--card);border:1px solid var(--bd);padding:7px 10px;border-radius:8px;color:var(--ink)}
+.login-required{max-width:440px;margin:12vh auto;padding:32px;border:1px solid var(--line);background:var(--card);border-radius:var(--r)}.login-required h1{margin-top:0;font-size:28px;font-weight:500}.login-required p{color:var(--muted)}
+@media(max-width:860px){.wrap{padding:16px}.admin-nav{position:static;width:auto;margin-bottom:20px;padding:12px;border-radius:var(--r)}.admin-brand{padding:2px 4px 8px}.tabs{display:flex;flex-wrap:wrap}.tab{padding:8px}.hdr{align-items:flex-start;flex-direction:column;gap:6px;margin-bottom:16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:12px}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}.panel{padding:14px}.login-required{margin:10vh 16px}}
+
+.member-help{display:grid;gap:10px;line-height:1.6}
+.member-legend,.member-note{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.member-legend>span{display:inline-flex;align-items:center;gap:6px}
+.member-note{align-items:flex-start;flex-wrap:nowrap;gap:8px}
+.member-note .badge{flex:none}
+.member-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.member-filters .btn{margin:0;padding-inline:14px}
+.member-filters .btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+button.btn,a.btn{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;text-align:center;min-height:32px;line-height:1.25}
+.member-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.member-actions .btn{margin:0}
+.member-empty{padding:16px 0;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -55,8 +56,14 @@
   </div>
 
   <div class="wrap" id="admin-wrap" style="display:none">
-    <div class="hdr">
-      <h1>직트 관리자 · 옵션 대시보드</h1>
+    <nav class="admin-nav" aria-label="관리자 메뉴"><b class="admin-brand">직트 관리자</b>    <div class="tabs">
+      <button class="tab active" data-tab="users">회원</button>
+      <button class="tab" data-tab="payments">결제</button>
+      <button class="tab" data-tab="devices">디바이스 요청</button>
+      <button class="tab" data-tab="revenue">매출 집계</button>
+    </div>
+</nav><div class="hdr">
+      <h1>직트 관리자</h1>
       <div class="who" id="who"></div>
     </div>
 
@@ -67,24 +74,26 @@
       <div class="stat"><div class="stat-label">재등록 요청</div><div class="stat-value" id="st-reset">-</div></div>
     </div>
 
-    <div class="tabs">
-      <button class="tab active" data-tab="users">회원</button>
-      <button class="tab" data-tab="payments">결제</button>
-      <button class="tab" data-tab="devices">디바이스 요청</button>
-      <button class="tab" data-tab="revenue">매출 집계</button>
-    </div>
 
     <div class="panel active" id="panel-users">
-      <div id="visits-box" style="margin-bottom:18px;padding:14px 16px;background:rgba(69,147,252,.05);border:1px solid rgba(69,147,252,.15);border-radius:10px;font-size:13px;color:#2a2f3a">방문 통계 로딩 중...</div>
+      <div id="visits-box">방문 통계 로딩 중...</div>
       <h2>회원 목록 <span class="meta" id="users-meta"></span></h2>
-      <div style="margin:2px 0 14px;font-size:12.5px;color:#8B95A1;line-height:2">
-        <span class="badge badge-paid">유료</span> 결제(30일 부여)된 회원 &nbsp;·&nbsp;
-        <span class="badge badge-expired">만료</span> 유료였다가 기간 만료 &nbsp;·&nbsp;
-        <span class="badge badge-trial">체험</span> 가입 7일 이내(자동 체험) &nbsp;·&nbsp;
-        <span class="badge badge-free">무료</span> 체험 만료·미결제 &nbsp;·&nbsp;
-        <span class="badge badge-suspended">정지</span> 이용 정지된 회원<br>
-        <span class="badge badge-trial">1개월 신청</span> 풀 패키지 구매자가 1개월 무료를 신청함. 라이브클래스 구매 내역과 이름을 확인한 뒤 「1개월 승인」을 누르면 그때부터 30일이 열립니다.
+      <div class="member-help">
+        <div class="member-legend">
+          <span><b class="badge badge-paid">유료</b> 이용 기간이 남아 있는 회원</span>
+          <span><b class="badge badge-expired">만료</b> 유료 이용 기간이 지난 회원</span>
+          <span><b class="badge badge-trial">체험</b> 가입 7일 이내 회원</span>
+          <span><b class="badge badge-free">무료</b> 체험 종료 또는 미결제 회원</span>
+          <span><b class="badge badge-suspended">정지</b> 이용 정지된 회원</span>
+        </div>
+        <div class="member-note"><b class="badge badge-trial">1개월 신청</b><span>라이브클래스 구매 내역과 이름을 확인한 뒤 「1개월 승인」을 누르면 그때부터 30일간 이용할 수 있습니다.</span></div>
       </div>
+      <div class="member-filters" id="member-filters" role="group" aria-label="회원 목록 필터">
+        <button type="button" class="btn btn-ghost" data-filter="all" aria-pressed="true" aria-controls="users-table">전체</button>
+        <button type="button" class="btn btn-ghost" data-filter="regular" aria-pressed="false" aria-controls="users-table">일반 회원</button>
+        <button type="button" class="btn btn-ghost" data-filter="paid" aria-pressed="false" aria-controls="users-table">유료 회원</button>
+      </div>
+      <div class="member-empty" id="member-empty" hidden role="status">이 분류에 해당하는 회원이 없습니다.</div>
       <div id="users-table" class="empty">로딩 중...</div>
     </div>
 
@@ -161,7 +170,32 @@ window.JIKT_API = 'https://jikt-dashboard-api.eotjd3133.workers.dev';   /* TODO 
     }).then(function(r){ return r.json(); });
   }
 
+  var memberFilter = 'all';
+  function applyMemberFilter() {
+    var box = document.getElementById('users-table');
+    var rows = Array.from(box.querySelectorAll('tr[data-member-group]'));
+    var visible = 0;
+    rows.forEach(function(row) {
+      row.hidden = memberFilter !== 'all' && row.dataset.memberGroup !== memberFilter;
+      if (!row.hidden) visible++;
+    });
+    document.getElementById('member-empty').hidden = !rows.length || visible > 0;
+    document.querySelectorAll('#member-filters [data-filter]').forEach(function(btn) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.filter === memberFilter));
+    });
+  }
+
+  function isPaidMember(user, now) {
+    return user.status !== 'suspended' && Boolean(user.paidUntil) && new Date(user.paidUntil).getTime() > now;
+  }
+
   function initApp() {
+    document.querySelectorAll('#member-filters [data-filter]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        memberFilter = btn.dataset.filter;
+        applyMemberFilter();
+      });
+    });
     loadStats();
     loadVisits();
 
@@ -220,12 +254,13 @@ window.JIKT_API = 'https://jikt-dashboard-api.eotjd3133.workers.dev';   /* TODO 
 
   function loadUsers() {
     var box = document.getElementById('users-table');
+    document.getElementById('member-empty').hidden = true;
     box.innerHTML = '로딩 중...';
     api('GET', '/admin/users?page=1&pageSize=1000').then(function(res){
       if (!res.ok) return box.innerHTML = '<div class="empty">불러오기 실패</div>';
       if (res.users.length === 0) return box.innerHTML = '<div class="empty">회원 없음</div>';
       var _now = Date.now();
-      var _paidNow = res.users.filter(function(u){ return u.status!=='suspended' && u.paidUntil && new Date(u.paidUntil).getTime() > _now; }).length;
+      var _paidNow = res.users.filter(function(u){ return isPaidMember(u, _now); }).length;
       var _ever = res.users.filter(function(u){ return u.paidUntil; }).length;
       document.getElementById('users-meta').innerHTML = '전체 ' + res.total + '명 · 유료이력 ' + _ever + '명 (현재 유료 ' + _paidNow + ' · 만료 ' + (_ever - _paidNow) + ')';
       var _pend = res.users.filter(function(u){ return u.freeMonth && u.freeMonth.status==='pending'; });
@@ -236,21 +271,22 @@ window.JIKT_API = 'https://jikt-dashboard-api.eotjd3133.workers.dev';   /* TODO 
         var fmCell = fm.status==='pending' ? '<span class="badge badge-trial">1개월 신청</span><br><span style="font-size:12px">결제 이름: ' + esc(fm.payerName) + '<br>' + shortDate(fm.requestedAt) + '</span>'
           : fm.status==='approved' ? '<span style="font-size:12px">1개월 사용함 (' + shortDate(fm.decidedAt) + ')</span>'
           : fm.status==='rejected' ? '<span style="font-size:12px">1개월 반려 (' + shortDate(fm.decidedAt) + ')</span>' : '';
-        return '<tr><td>' + esc(u.email) + '</td><td>' + esc(u.name) + '</td>'
+        return '<tr data-member-group="' + (isPaidMember(u, _now) ? 'paid' : 'regular') + '"><td>' + esc(u.email) + '</td><td>' + esc(u.name) + '</td>'
           + '<td>' + u.provider + '</td>'
           + '<td>' + planBadge(u) + '</td>'
           + '<td>' + shortDate(u.paidUntil) + '</td>'
           + '<td>' + sourceText(u) + (fmCell ? '<br>' + fmCell : '') + '</td>'
           + '<td>' + shortDate(u.createdAt) + '</td>'
-          + '<td>'
+          + '<td><div class="member-actions">'
           + (fm.status==='pending' ? '<button class="btn btn-primary" onclick="adminFree(\''+u.userId+'\',true)">1개월 승인</button> <button class="btn btn-ghost" onclick="adminFree(\''+u.userId+'\',false)">반려</button> ' : '')
           + (u.status==='active' ? '<button class="btn btn-danger" onclick="adminSuspend(\''+u.userId+'\')">정지</button>' : '<button class="btn btn-primary" onclick="adminReactivate(\''+u.userId+'\')">복구</button>')
           + ' <button class="btn btn-ghost" onclick="adminGrant(\''+u.userId+'\',\'liveklass_tk\')">라이브클래스 30일</button>'
           + ' <button class="btn btn-ghost" onclick="adminGrant(\''+u.userId+'\')">30일 부여</button>'
           + ' <button class="btn btn-ghost" onclick="adminRevoke(\''+u.userId+'\')">유료 취소</button>'
-          + '</td></tr>';
+          + '</div></td></tr>';
       }).join('');
       box.innerHTML = '<table><tr><th>이메일</th><th>이름</th><th>가입</th><th>플랜</th><th>만료</th><th>이용권</th><th>가입일</th><th>조작</th></tr>' + rows + '</table>';
+      applyMemberFilter();
     });
   }
 

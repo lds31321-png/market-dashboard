@@ -1,62 +1,82 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="theme-light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>로그인 — 직트 종합 옵션 대시보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Nunito','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#17171C;color:#E8EAED;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;word-break:keep-all;position:relative;overflow:hidden}
-  .card{position:relative;z-index:1;background:#1E2027;border-radius:18px;padding:48px 40px;max-width:420px;width:100%;box-shadow:0 8px 40px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.08)}
-  .logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px}
-  .logo-mark{width:48px;height:48px;background:linear-gradient(135deg,#3182F6 0%,#1B64DA 100%);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;letter-spacing:.5px}
-  .logo-title{font-size:20px;font-weight:900;color:#FFFFFF;letter-spacing:-.02em}
-  h1{font-size:24px;font-weight:900;color:#FFFFFF;text-align:center;margin-top:24px;letter-spacing:-.02em}
-  .sub{font-size:14px;color:#8B95A1;text-align:center;margin-top:8px;margin-bottom:32px;line-height:1.7}
-  .btn-social{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px 20px;border-radius:12px;border:none;font-size:15px;font-weight:800;cursor:pointer;transition:all .15s;font-family:inherit;margin-bottom:12px;text-decoration:none}
-  .btn-kakao{background:#FEE500;color:#371D1E}
-  .btn-kakao:hover{background:#fed800;transform:translateY(-1px);box-shadow:0 4px 12px rgba(254,229,0,.4)}
-  .btn-google{background:#fff;color:#3c4043;border:1.5px solid #dadce0}
-  .btn-google:hover{background:#f8f9fa;transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
-  .divider{display:flex;align-items:center;gap:12px;margin:24px 0;color:#8B95A1;font-size:12px}
-  .divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.12)}
-  .notice{background:rgba(49,130,246,.08);border:1px solid rgba(49,130,246,.28);padding:14px 16px;border-radius:10px;margin-top:24px;font-size:12px;color:#B0B8C1;line-height:1.7}
-  .notice b{color:#3182F6}
-  .footer{margin-top:32px;text-align:center;font-size:11px;color:#8B95A1;line-height:1.8}
-  .footer a{color:#3182F6;text-decoration:none;font-weight:700}
-  .footer a:hover{text-decoration:underline}
-  .err{display:none;background:rgba(240,68,82,.12);border:1px solid rgba(240,68,82,.38);padding:12px 14px;border-radius:8px;margin-bottom:18px;font-size:13px;color:#F04452;font-weight:700}
-  .err.show{display:block}
-  .lg-main{display:contents}
-  /* [2026-06-28] 모바일: 토스풍 풀스크린 레이아웃 (PC 불변, @media 안에서만) */
-  @media (max-width:480px){
-    body{padding:0;align-items:stretch;justify-content:flex-start;}
-    .card{max-width:none;width:100%;min-height:100vh;min-height:100dvh;border:none;border-radius:0;box-shadow:none;background:transparent;padding:26px 22px 22px;display:flex;flex-direction:column;}
-    .lg-main{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;width:100%;}
-    .logo{margin-bottom:0;}
-    .logo-title{font-size:18px;}
-    h1{font-size:26px;margin-top:30px;}
-    .sub{font-size:13.5px;margin-top:12px;margin-bottom:0;line-height:1.7;}
-    #btn-kakao{margin-top:38px;}
-    .btn-social{height:54px;padding:0;border-radius:15px;font-size:15.5px;margin-bottom:11px;}
-    .btn-google{margin-bottom:0;}
-    .footer{margin-top:0;padding-top:24px;font-size:10.5px;}
+  :root {
+    color-scheme: light;
+    --bg: #F3F3F3;
+    --card: #FFFFFF;
+    --card2: #F8F8F8;
+    --b1: #E4E4E4;
+    --b2: #D6D6D6;
+    --t1: #111111;
+    --t2: #5B5B5B;
+    --r: 14px;
   }
-  /* [2026-06-27] 토스풍 은은한 배경 그라데이션 + 마우스 따라오는 물결 글로우 */
-  #lg-ambient{position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:radial-gradient(900px 500px at 25% -10%,rgba(49,130,246,.10),transparent 60%),
-               radial-gradient(800px 460px at 100% 110%,rgba(49,130,246,.07),transparent 60%);}
-  #lg-glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;
-    border-radius:50%;z-index:0;pointer-events:none;opacity:0;transition:opacity .45s;
-    will-change:transform;filter:blur(10px);
-    background:radial-gradient(circle,rgba(49,130,246,.18),rgba(49,130,246,.06) 35%,transparent 65%);}
-  @media (max-width:640px){ #lg-glow{display:none;} }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 32px 24px;
+    position: relative;
+    isolation: isolate;
+    background: var(--bg);
+    color: var(--t1);
+    font-family: Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    word-break: keep-all;
+  }
+  .card {
+    width: min(100%, 440px);
+    padding: 40px;
+    background: var(--card);
+    border: 1px solid var(--b1);
+    border-radius: var(--r);
+  }
+  .logo { font-size: 15px; font-weight: 700; }
+  h1 { margin: 24px 0 8px; font-size: 34px; font-weight: 500; letter-spacing: -.035em; }
+  .sub { margin: 0 0 24px; color: var(--t2); font-size: 14px; line-height: 1.6; }
+  .btn-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background-color .15s, border-color .15s;
+  }
+  .btn-social svg { flex: none; }
+  .btn-kakao { background: #FEE500; color: #371D1E; }
+  .btn-kakao:hover { background: #FED800; }
+  .btn-google { margin-top: 12px; background: var(--card); color: #3C4043; border-color: var(--b2); }
+  .btn-google:hover { background: var(--card2); border-color: var(--t2); }
+  a:focus-visible { outline: 2px solid var(--t1); outline-offset: 4px; }
+  .err { display: none; margin-bottom: 16px; padding: 12px; border: 1px solid var(--b2); border-radius: 8px; background: var(--card2); font-size: 13px; }
+  .err.show { display: block; }
+  .footer { margin-top: 24px; border-top: 1px solid var(--b1); padding-top: 16px; color: var(--t2); font-size: 11px; line-height: 1.75; overflow-wrap: anywhere; }
+  .footer a { color: var(--t1); text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 480px) {
+    body { padding: 20px 16px; }
+    .card { padding: 24px; }
+    h1 { font-size: 30px; }
+  }
 </style>
 </head>
 <body>
-<div id="lg-ambient"></div>
-<div id="lg-glow"></div>
-<div class="card">
+
+<main class="card">
   <div class="lg-main">
   <div class="logo">
     <div class="logo-title">직트 옵션 대시보드</div>
@@ -92,7 +112,7 @@
     <a href="./terms.html" target="_blank">이용약관</a> · <a href="./refund.html" target="_blank">환불정책</a> · <a href="./privacy.html" target="_blank">개인정보처리방침</a> | <a href="../subscribe.html">1개월 포지션 공유 및 전용 프로그램 정기구독 안내</a><br>
     문의 <a href="https://open.kakao.com/o/sWnslm0d" target="_blank">카카오 오픈채팅</a>
   </div>
-</div>
+</main>
 
 <script>
 /* 백엔드 API URL — 직트가 Cloudflare 가입 + Workers 배포 후 실제 URL로 교체
@@ -136,51 +156,6 @@ window.JIKT_API = 'https://jikt-dashboard-api.eotjd3133.workers.dev';   /* TODO:
   });
 })();
 </script>
-<script>
-/* [2026-06-27] 마우스 따라 물결처럼 번지는 블루 글로우 */
-(function(){
-  var g=document.getElementById('lg-glow'); if(!g) return;
-  var tx=0,ty=0,cx=0,cy=0,on=false;
-  window.addEventListener('mousemove',function(e){ tx=e.clientX; ty=e.clientY; if(!on){on=true; g.style.opacity='1';} });
-  window.addEventListener('mouseout',function(e){ if(!e.relatedTarget){ on=false; g.style.opacity='0'; } });
-  (function loop(){ cx+=(tx-cx)*0.12; cy+=(ty-cy)*0.12; g.style.transform='translate('+cx+'px,'+cy+'px)'; requestAnimationFrame(loop); })();
-})();
-</script>
-<canvas id="vol-fx" style="position:fixed;inset:0;z-index:-1;pointer-events:none"></canvas>
-<script>
-/* [토스풍 배경 효과] 콘텐츠 뒤(z-index:-1) 메인 배경 레이어 — 마우스 추적 글로우 + 픽셀 물방울 파동 */
-(function(){
-  if(window.matchMedia&&window.matchMedia('(max-width:640px)').matches) return;
-  var cv=document.getElementById('vol-fx'); if(!cv) return;
-  var ctx=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2);
-  function rs(){cv.width=window.innerWidth*dpr;cv.height=window.innerHeight*dpr;cv.style.width=window.innerWidth+'px';cv.style.height=window.innerHeight+'px';ctx.setTransform(dpr,0,0,dpr,0,0);}
-  rs();window.addEventListener('resize',rs);
-  var mx=window.innerWidth/2,my=window.innerHeight/2,gx=mx,gy=my,on=false,ripples=[],trail=[],lastSample=0,lastSpawn=0,lastMove=0;
-  window.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;on=true;var n=performance.now();lastMove=n;if(n-lastSample>60){lastSample=n;trail.push({x:mx,y:my,t:n});if(trail.length>60)trail.shift();}},{passive:true});
-  window.addEventListener('mouseout',function(e){if(!e.relatedTarget)on=false;});
-  var GRID=10,DUR=2400,MAXR=300,BAND=34,W=function(){return window.innerWidth;},H=function(){return window.innerHeight;};
-  function draw(now){
-    ctx.clearRect(0,0,W(),H());
-    gx+=(mx-gx)*0.12;gy+=(my-gy)*0.12;
-    if(on){var g=ctx.createRadialGradient(gx,gy,0,gx,gy,240);g.addColorStop(0,'rgba(83,160,255,0.18)');g.addColorStop(0.4,'rgba(69,147,252,0.07)');g.addColorStop(1,'rgba(69,147,252,0)');ctx.fillStyle=g;ctx.fillRect(gx-240,gy-240,480,480);}
-    if(on&&now-lastMove<1800&&now-lastSpawn>2000&&trail.length){var tp=trail[0];for(var k=0;k<trail.length;k++){if(now-trail[k].t<=400)break;tp=trail[k];}ripples.push({x:tp.x,y:tp.y,t:now});lastSpawn=now;}
-    for(var i=ripples.length-1;i>=0;i--){
-      var rp=ripples[i],p=(now-rp.t)/DUR;
-      if(p>=1){ripples.splice(i,1);continue;}
-      var R=p*MAXR,al=(1-p);
-      for(var yy=Math.floor((rp.y-R-BAND)/GRID)*GRID;yy<rp.y+R+BAND;yy+=GRID){
-        if(yy<0||yy>H())continue;
-        for(var xx=Math.floor((rp.x-R-BAND)/GRID)*GRID;xx<rp.x+R+BAND;xx+=GRID){
-          if(xx<0||xx>W())continue;
-          var dx=xx-rp.x,dy=yy-rp.y,d=Math.sqrt(dx*dx+dy*dy),off=Math.abs(d-R);
-          if(off<BAND){var a=al*(1-off/BAND)*0.30;if(a>0.015){ctx.fillStyle='rgba(83,160,255,'+a.toFixed(3)+')';ctx.fillRect(xx,yy,GRID-2,GRID-2);}}
-        }
-      }
-    }
-    requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
-})();
-</script>
+
 </body>
 </html>

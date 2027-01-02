@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="jikt-build" content="20260701-020244">
+<meta name="jikt-build" content="20270102-153701">
 <script>
 /* [자동 최신화 v2] 배포 시 주입된 빌드버전과 서버 ver.txt 비교 → 다르면 캐시 우회 1회 새로고침(무한루프 방지) */
 (function(){try{
@@ -582,7 +582,7 @@ body{font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif!important;font
 @media (max-width:640px){#fd-glow{display:none;}}
 </style>
 <div id="fd-ambient"></div>
-<div id="fd-glow"></div>
+
 
 <div id="jk2-mbar"><button class="jk2-menu" type="button" aria-label="메뉴 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button><b>직트 포지션 공유</b><small id="jk2-mdate"></small></div>
 <div class="hdr">
@@ -2863,16 +2863,7 @@ function wfScroll(targetId, stripId, activeId){
 <script>
 loadPositions();
 </script>
-<script>
-/* [2026-06-27] 마우스 따라 물결처럼 번지는 블루 글로우 */
-(function(){
-  var g=document.getElementById('fd-glow'); if(!g) return;
-  var tx=0,ty=0,cx=0,cy=0,on=false;
-  window.addEventListener('mousemove',function(e){ tx=e.clientX; ty=e.clientY; if(!on){on=true; g.style.opacity='1';} });
-  window.addEventListener('mouseout',function(e){ if(!e.relatedTarget){ on=false; g.style.opacity='0'; } });
-  (function loop(){ cx+=(tx-cx)*0.12; cy+=(ty-cy)*0.12; g.style.transform='translate('+cx+'px,'+cy+'px)'; requestAnimationFrame(loop); })();
-})();
-</script>
+
 <script>
 (function(){
   function lbl(){
@@ -2899,41 +2890,8 @@ loadPositions();
   try{var mo=new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(m[i].addedNodes&&m[i].addedNodes.length){lbl();break;}}});mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
 })();
 </script>
-<canvas id="vol-fx" style="position:fixed;inset:0;z-index:-1;pointer-events:none"></canvas>
-<script>
-/* [마우스 효과 v2 2026-07-20] 픽셀 파동 제거 → 커서 추적 소프트 스포트라이트 + 테이퍼 잉크 트레일(둥근 선). 차분·세련. 데스크톱 전용. 테마 자동(라이트=샌드/다크=블루). */
-(function(){
-  if(window.matchMedia&&window.matchMedia('(max-width:640px)').matches) return;
-  var cv=document.getElementById('vol-fx'); if(!cv) return;
-  var ctx=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2);
-  function W(){return window.innerWidth;} function H(){return window.innerHeight;}
-  function rs(){cv.width=W()*dpr;cv.height=H()*dpr;cv.style.width=W()+'px';cv.style.height=H()+'px';ctx.setTransform(dpr,0,0,dpr,0,0);}
-  rs();window.addEventListener('resize',rs);
-  var mx=W()/2,my=H()/2,gx=mx,gy=my,on=false,pts=[];
-  window.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;on=true;pts.push({x:mx,y:my,t:performance.now()});if(pts.length>28)pts.shift();},{passive:true});
-  window.addEventListener('mouseout',function(e){if(!e.relatedTarget)on=false;});
-  function col(a){return document.documentElement.classList.contains('theme-light')?'rgba(92,102,114,'+a+')':'rgba(120,168,232,'+a+')';}
-  function draw(now){
-    ctx.clearRect(0,0,W(),H());
-    gx+=(mx-gx)*0.085; gy+=(my-gy)*0.085;
-    if(on){
-      var g=ctx.createRadialGradient(gx,gy,0,gx,gy,300);
-      g.addColorStop(0,col('0.10')); g.addColorStop(0.5,col('0.035')); g.addColorStop(1,col('0'));
-      ctx.fillStyle=g; ctx.fillRect(gx-300,gy-300,600,600);
-      ctx.lineCap='round'; ctx.lineJoin='round';
-      for(var i=1;i<pts.length;i++){
-        var age=(now-pts[i].t)/1000; if(age>=1) continue;
-        var f=i/pts.length;
-        ctx.strokeStyle=col((Math.max(0,(1-age))*0.14*f).toFixed(3));
-        ctx.lineWidth=Math.max(0.5, f*3.0*(1-age));
-        ctx.beginPath(); ctx.moveTo(pts[i-1].x,pts[i-1].y); ctx.lineTo(pts[i].x,pts[i].y); ctx.stroke();
-      }
-    }
-    requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
-})();
-</script>
+
+
 
 <style id="fm-css-2026-07-13">
 /* ============================================================
