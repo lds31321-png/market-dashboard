@@ -322,7 +322,7 @@ html.theme-light .btn:disabled{background:#CFCFCF !important;opacity:1}
 </div>
 
 <script>
-var TOSS_CLIENT_KEY = 'test_ck_jkYG57Eba3Gy0bd6dW6rpWDOxmA1';
+var TOSS_CLIENT_KEY = "live_ck_LkKEypNArWgDYnxeNEZXrlmeaxYG";
 /* [2026-11-17 직트] 토스페이먼츠 계약과 실제 키가 준비되기 전까지 false. 결제 단추를 누르면 준비중 안내만 띄운다.
    준비가 끝나면 true로 바꾸고 위 TOSS_CLIENT_KEY를 실제 키로 바꾼다. */
 var TOSS_READY = false;
@@ -360,12 +360,14 @@ if(TOSS_READY){ var pr=document.getElementById('pay-ready'); if(pr) pr.style.dis
   var step = params.get('step');
 
   if(step === 'confirm'){
+    if(!TOSS_READY){ location.replace('./subscribe.html'); return; }
     if(!token){ location.href = './volatility/login.html?from=subscribe'; return; }
     showOnly('loading-view');
     document.getElementById('loading-title').textContent = '카드 등록을 확인하고 있어요…';
     var authKey = params.get('authKey');
     var customerKey = params.get('customerKey');
-    if(!authKey || !customerKey){
+    var checkoutId = params.get('checkoutId');
+    if(!authKey || !customerKey || !checkoutId){
       showOnly('fail-view');
       document.getElementById('fail-desc').textContent = '카드 등록 정보를 확인하지 못했어요. 다시 시도해 주세요.';
       return;
@@ -373,10 +375,13 @@ if(TOSS_READY){ var pr=document.getElementById('pay-ready'); if(pr) pr.style.dis
     fetch(API + '/billing/issue', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
-      body: JSON.stringify({ authKey: authKey, customerKey: customerKey })
-    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, data: d }; }); })
+      body: JSON.stringify({ authKey: authKey, customerKey: customerKey, checkoutId: checkoutId })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, data: d }; }); })
       .then(function(res){
-        if(res.ok && res.data && res.data.ok){
+        if(res.status === 202 || (res.data && res.data.pending)){
+          showOnly('loading-view');
+          document.getElementById('loading-title').textContent = '토스 승인 확인 중입니다. 결제를 다시 시도하지 마세요.';
+        } else if(res.ok && res.data && res.data.ok){
           showOnly('success-view');
         } else {
           showOnly('fail-view');
